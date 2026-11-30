@@ -698,7 +698,8 @@
       "nom": "Performance",
       "sens": "haut",
       "format": "nombre",
-      "unite": "pp"
+      "unite": "pp",
+      "mondial": true
     },
     {
       "id": "combo",
