@@ -3855,7 +3855,9 @@ function obPpCard(pp) {
   const nx = OB_PPM.find(v => pp < v); c.append(el('b', '', 'PALIERS DE PP'), el('span', 'hint', nx ? 'Prochain palier : ' + nx + ' pp (encore ' + Math.ceil(nx - pp) + ').' : 'Tous les paliers sont atteints !'), g2); return c;
 }
 // les amis : chacun échange son code (copier-coller, aucun serveur) ; le classement par pp, et leurs scores sur le niveau choisi
-const obMe = () => gstore('rhythmPrefs', {}).obName || 'Joueur';
+// ton nom : celui de ton profil NeoDex (Mon compte) ; le pseudo tapé dans Orbe ne sert que sans profil
+const obProfName = () => host.pref?.('amiNom') || '';
+const obMe = () => obProfName() || gstore('rhythmPrefs', {}).obName || 'Joueur';
 function obMyCode() {
   const {pp, acc} = obProfile(), T = gstore('orbeTop', {}), top = Object.entries(T).map(([k, L]) => [k, L[0]]).filter(x => x[1]).sort((a, b) => (b[1].pp || 0) - (a[1].pp || 0) || b[1].s - a[1].s).slice(0, 40).map(([k, e]) => [k, e.s, e.a, e.g, Math.round(e.pp || 0), e.m || '']);
   return 'ORBE1:' + btoa(unescape(encodeURIComponent(JSON.stringify({n: obMe(), pp: Math.round(pp), a: Math.round(acc * 100) / 100, t: top, d: Date.now()}))));
@@ -3869,7 +3871,7 @@ function obReadCode(s) {
   console.assert(f.n === 'Éa' && f.pp === 1234 && f.t[0][3] === 'S' && f.t[0][5] === 'HD', 'obReadCode'); }
 const obFriends = () => gstore('orbeFriends', []);
 function obFriendCard() {
-  const c = el('div', 'sysCard'), {pp, acc} = obProfile(), F = obFriends(), name = el('input', 'f'); name.value = obMe(); name.maxLength = 24; name.placeholder = 'Ton pseudo';
+  const c = el('div', 'sysCard'), {pp, acc} = obProfile(), F = obFriends(), name = el('input', 'f'); name.value = obMe(); name.maxLength = 24; name.placeholder = 'Ton pseudo'; if (obProfName()) { name.disabled = true; name.title = 'Le nom de ton profil NeoDex (Mon compte)'; }
   name.onchange = () => { gstore('rhythmPrefs', {}).obName = name.value.trim().slice(0, 24) || 'Joueur'; saveGames(); };
   name.addEventListener('keydown', e => e.stopPropagation());
   const cp = el('button', 'btn main', 'COPIER MON CODE'); cp.onclick = () => navigator.clipboard.writeText(obMyCode()).then(() => toast('Code copié : envoie-le à tes amis'), () => toast('Copie impossible', true));
