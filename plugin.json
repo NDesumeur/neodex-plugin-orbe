@@ -1,13 +1,14 @@
 {
   "id": "neodex.orbe",
   "name": "Orbe",
-  "version": "1.5.2",
+  "version": "2.0.0",
   "author": "NDesumeur",
-  "description": "Jeu de rythme à la souris : des orbes numérotés apparaissent sur le terrain, un cercle se resserre sur chacun ; vise et clique (ou W / X) quand il le touche, suis les glissières bouton enfoncé et fais tourner les toupies. Les 1200 morceaux de Rythme notés de 1 à 10 étoiles, ou des niveaux créés depuis ta musique ou NeoMusic. Les sensations d'osu! : 300, 100 et 50, barre de vie, mods (EZ, NF, HT, HR, DT, HD, FL, SD, PF, RX, AP, Auto), hitsounds, barre d'erreur, glissières avec tics et retours, notes de SS à D, pp et classement de chaque niveau. Des maps variées inspirées d'osu!, avec d'autres variantes au choix, et un onglet de statistiques. Plein écran, compte à rebours et décalage réglé tout seul. Un menu façon osu! : carrousel des chansons à la molette et au clavier, ta meilleure note, recherche, filtres, au hasard, refrain en aperçu, rang, médailles bronze, argent et or, carte de joueur, ta visée et l'écart avec ton record en partie, trois volumes, écran de fin animé. Dix thèmes de terrain selon le morceau. Replays (revoir, ralenti, export .osr), carte des erreurs, boucle sur un passage raté, exercices d'entraînement, paliers de pp, amis, navigateur de maps osu!, mods NC et DC, sons de chaque note et storyboard des maps osu!.",
+  "description": "Une musique, 15 façons de la jouer. Vise des orbes avec Orbe, tiens tes voies sous les néons de Rain, frappe le tambour de Thunder, combats en rythme dans Titan, cours dans la ville de Dash, vole avec Glide, forge une épée dans Anvil, balance-toi dans Swing… Chaque mode a ses règles, son décor, ses mods et son classement. 100 vraies musiques sans paroles, notées en étoiles, et des niveaux créés depuis ta musique ou NeoMusic. Maps osu! acceptées dans tous les modes. Notes de SS à D, pp, profil, replays à revoir, entraînement et amis. Un moteur rapide pour jouer sans à-coups, et beaucoup de réglages.",
   "icon": "icon.png",
   "entry": "index.js",
+  "main": "main.js",
   "view": "orbe",
-  "neobase": ">=4.1.0",
+  "neobase": ">=4.6.0",
   "type": "app",
   "category": "Jeux",
   "compatibility": [
@@ -21,14 +22,29 @@
   "dependencies": {
     "neodex.music": ">=1.3.0"
   },
+  "remplace": ["neodex.rythme", "neodex.neotha", "neodex.pulsar", "neodex.prisme", "neodex.sillage", "neodex.tambour", "neodex.cavale", "neodex.valse", "neodex.ricochet", "neodex.forge", "neodex.constellation", "neodex.aiguillage"],
   "sdk": "2.1.0",
   "permissions": [
     "storage",
     "documents",
     "music",
+    "network:raw.githubusercontent.com",
     "network:catboy.best",
     "network:osu.direct",
-    "network:*.osu.direct"
+    "network:*.osu.direct",
+    "network:assets.ppy.sh",
+    "network:b.ppy.sh",
+    "network:production.rhythia.com",
+    "network:static.rhythia.com",
+    "network:api.mdmc.moe",
+    "network:cdn.mdmc.moe",
+    "network:api.tuforums.com",
+    "network:cdn.tuforums.com",
+    "network:api.beatsaver.com",
+    "network:r2cdn.beatsaver.com",
+    "network:cfcdn.beatsaver.com",
+    "network:i.ytimg.com",
+    "system:main"
   ],
   "succes": [
     {
@@ -690,12 +706,440 @@
       "id": "dawn",
       "nom": "Lève-tôt",
       "texte": "Finir un niveau entre 5 h et 8 h"
+    },
+    {
+      "id": "maiguillage-1",
+      "nom": "Chef de gare · Bronze",
+      "texte": "Finir un niveau en Rails"
+    },
+    {
+      "id": "mfcaiguillage-1",
+      "nom": "Aucun déraillement · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Rails"
+    },
+    {
+      "id": "maiguillage-2",
+      "nom": "Chef de gare · Argent",
+      "texte": "Finir 10 niveaux en Rails"
+    },
+    {
+      "id": "mfcaiguillage-2",
+      "nom": "Aucun déraillement · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Rails"
+    },
+    {
+      "id": "maiguillage-3",
+      "nom": "Chef de gare · Or",
+      "texte": "Finir 50 niveaux en Rails"
+    },
+    {
+      "id": "mfcaiguillage-3",
+      "nom": "Aucun déraillement · Or",
+      "texte": "Full combo sur un niveau de 6★ en Rails"
+    },
+    {
+      "id": "mpulsar-1",
+      "nom": "Gardien · Bronze",
+      "texte": "Finir un niveau en Aegis"
+    },
+    {
+      "id": "mfcpulsar-1",
+      "nom": "Bouclier parfait · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Aegis"
+    },
+    {
+      "id": "mpulsar-2",
+      "nom": "Gardien · Argent",
+      "texte": "Finir 10 niveaux en Aegis"
+    },
+    {
+      "id": "mfcpulsar-2",
+      "nom": "Bouclier parfait · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Aegis"
+    },
+    {
+      "id": "mpulsar-3",
+      "nom": "Gardien · Or",
+      "texte": "Finir 50 niveaux en Aegis"
+    },
+    {
+      "id": "mfcpulsar-3",
+      "nom": "Bouclier parfait · Or",
+      "texte": "Full combo sur un niveau de 6★ en Aegis"
+    },
+    {
+      "id": "mneotha-1",
+      "nom": "Regard fixe · Bronze",
+      "texte": "Finir un niveau en Focus"
+    },
+    {
+      "id": "mfcneotha-1",
+      "nom": "Pleine concentration · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Focus"
+    },
+    {
+      "id": "mneotha-2",
+      "nom": "Regard fixe · Argent",
+      "texte": "Finir 10 niveaux en Focus"
+    },
+    {
+      "id": "mfcneotha-2",
+      "nom": "Pleine concentration · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Focus"
+    },
+    {
+      "id": "mneotha-3",
+      "nom": "Regard fixe · Or",
+      "texte": "Finir 50 niveaux en Focus"
+    },
+    {
+      "id": "mfcneotha-3",
+      "nom": "Pleine concentration · Or",
+      "texte": "Full combo sur un niveau de 6★ en Focus"
+    },
+    {
+      "id": "mvalse-1",
+      "nom": "Satellite · Bronze",
+      "texte": "Finir un niveau en Orbit"
+    },
+    {
+      "id": "mfcvalse-1",
+      "nom": "Trajectoire pure · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Orbit"
+    },
+    {
+      "id": "mvalse-2",
+      "nom": "Satellite · Argent",
+      "texte": "Finir 10 niveaux en Orbit"
+    },
+    {
+      "id": "mfcvalse-2",
+      "nom": "Trajectoire pure · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Orbit"
+    },
+    {
+      "id": "mvalse-3",
+      "nom": "Satellite · Or",
+      "texte": "Finir 50 niveaux en Orbit"
+    },
+    {
+      "id": "mfcvalse-3",
+      "nom": "Trajectoire pure · Or",
+      "texte": "Full combo sur un niveau de 6★ en Orbit"
+    },
+    {
+      "id": "mcavale-1",
+      "nom": "Coursière · Bronze",
+      "texte": "Finir un niveau en Dash"
+    },
+    {
+      "id": "mfccavale-1",
+      "nom": "Livraison sans accroc · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Dash"
+    },
+    {
+      "id": "mcavale-2",
+      "nom": "Coursière · Argent",
+      "texte": "Finir 10 niveaux en Dash"
+    },
+    {
+      "id": "mfccavale-2",
+      "nom": "Livraison sans accroc · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Dash"
+    },
+    {
+      "id": "mcavale-3",
+      "nom": "Coursière · Or",
+      "texte": "Finir 50 niveaux en Dash"
+    },
+    {
+      "id": "mfccavale-3",
+      "nom": "Livraison sans accroc · Or",
+      "texte": "Full combo sur un niveau de 6★ en Dash"
+    },
+    {
+      "id": "morbites-1",
+      "nom": "Attraction · Bronze",
+      "texte": "Finir un niveau en Gravity"
+    },
+    {
+      "id": "mfcorbites-1",
+      "nom": "Gravité parfaite · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Gravity"
+    },
+    {
+      "id": "morbites-2",
+      "nom": "Attraction · Argent",
+      "texte": "Finir 10 niveaux en Gravity"
+    },
+    {
+      "id": "mfcorbites-2",
+      "nom": "Gravité parfaite · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Gravity"
+    },
+    {
+      "id": "morbites-3",
+      "nom": "Attraction · Or",
+      "texte": "Finir 50 niveaux en Gravity"
+    },
+    {
+      "id": "mfcorbites-3",
+      "nom": "Gravité parfaite · Or",
+      "texte": "Full combo sur un niveau de 6★ en Gravity"
+    },
+    {
+      "id": "mforge-1",
+      "nom": "Forgeron · Bronze",
+      "texte": "Finir un niveau en Anvil"
+    },
+    {
+      "id": "mfcforge-1",
+      "nom": "Acier sans défaut · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Anvil"
+    },
+    {
+      "id": "mforge-2",
+      "nom": "Forgeron · Argent",
+      "texte": "Finir 10 niveaux en Anvil"
+    },
+    {
+      "id": "mfcforge-2",
+      "nom": "Acier sans défaut · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Anvil"
+    },
+    {
+      "id": "mforge-3",
+      "nom": "Forgeron · Or",
+      "texte": "Finir 50 niveaux en Anvil"
+    },
+    {
+      "id": "mfcforge-3",
+      "nom": "Acier sans défaut · Or",
+      "texte": "Full combo sur un niveau de 6★ en Anvil"
+    },
+    {
+      "id": "mprisme-1",
+      "nom": "Tailleur de cristal · Bronze",
+      "texte": "Finir un niveau en Kaleido"
+    },
+    {
+      "id": "mfcprisme-1",
+      "nom": "Cristal pur · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Kaleido"
+    },
+    {
+      "id": "mprisme-2",
+      "nom": "Tailleur de cristal · Argent",
+      "texte": "Finir 10 niveaux en Kaleido"
+    },
+    {
+      "id": "mfcprisme-2",
+      "nom": "Cristal pur · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Kaleido"
+    },
+    {
+      "id": "mprisme-3",
+      "nom": "Tailleur de cristal · Or",
+      "texte": "Finir 50 niveaux en Kaleido"
+    },
+    {
+      "id": "mfcprisme-3",
+      "nom": "Cristal pur · Or",
+      "texte": "Full combo sur un niveau de 6★ en Kaleido"
+    },
+    {
+      "id": "mricochet-1",
+      "nom": "Sonneur · Bronze",
+      "texte": "Finir un niveau en Echo"
+    },
+    {
+      "id": "mfcricochet-1",
+      "nom": "Écho parfait · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Echo"
+    },
+    {
+      "id": "mricochet-2",
+      "nom": "Sonneur · Argent",
+      "texte": "Finir 10 niveaux en Echo"
+    },
+    {
+      "id": "mfcricochet-2",
+      "nom": "Écho parfait · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Echo"
+    },
+    {
+      "id": "mricochet-3",
+      "nom": "Sonneur · Or",
+      "texte": "Finir 50 niveaux en Echo"
+    },
+    {
+      "id": "mfcricochet-3",
+      "nom": "Écho parfait · Or",
+      "texte": "Full combo sur un niveau de 6★ en Echo"
+    },
+    {
+      "id": "msillage-1",
+      "nom": "Planeur · Bronze",
+      "texte": "Finir un niveau en Glide"
+    },
+    {
+      "id": "mfcsillage-1",
+      "nom": "Vol sans heurt · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Glide"
+    },
+    {
+      "id": "msillage-2",
+      "nom": "Planeur · Argent",
+      "texte": "Finir 10 niveaux en Glide"
+    },
+    {
+      "id": "mfcsillage-2",
+      "nom": "Vol sans heurt · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Glide"
+    },
+    {
+      "id": "msillage-3",
+      "nom": "Planeur · Or",
+      "texte": "Finir 50 niveaux en Glide"
+    },
+    {
+      "id": "mfcsillage-3",
+      "nom": "Vol sans heurt · Or",
+      "texte": "Full combo sur un niveau de 6★ en Glide"
+    },
+    {
+      "id": "mliane-1",
+      "nom": "Acrobate · Bronze",
+      "texte": "Finir un niveau en Swing"
+    },
+    {
+      "id": "mfcliane-1",
+      "nom": "Vol parfait · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Swing"
+    },
+    {
+      "id": "mliane-2",
+      "nom": "Acrobate · Argent",
+      "texte": "Finir 10 niveaux en Swing"
+    },
+    {
+      "id": "mfcliane-2",
+      "nom": "Vol parfait · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Swing"
+    },
+    {
+      "id": "mliane-3",
+      "nom": "Acrobate · Or",
+      "texte": "Finir 50 niveaux en Swing"
+    },
+    {
+      "id": "mfcliane-3",
+      "nom": "Vol parfait · Or",
+      "texte": "Full combo sur un niveau de 6★ en Swing"
+    },
+    {
+      "id": "mtitan-1",
+      "nom": "Cœur de glace · Bronze",
+      "texte": "Finir un niveau en Titan"
+    },
+    {
+      "id": "mfctitan-1",
+      "nom": "Colosse invaincu · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Titan"
+    },
+    {
+      "id": "mtitan-2",
+      "nom": "Cœur de glace · Argent",
+      "texte": "Finir 10 niveaux en Titan"
+    },
+    {
+      "id": "mfctitan-2",
+      "nom": "Colosse invaincu · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Titan"
+    },
+    {
+      "id": "mtitan-3",
+      "nom": "Cœur de glace · Or",
+      "texte": "Finir 50 niveaux en Titan"
+    },
+    {
+      "id": "mfctitan-3",
+      "nom": "Colosse invaincu · Or",
+      "texte": "Full combo sur un niveau de 6★ en Titan"
+    },
+    {
+      "id": "mtouches-1",
+      "nom": "Averse · Bronze",
+      "texte": "Finir un niveau en Rain"
+    },
+    {
+      "id": "mfctouches-1",
+      "nom": "Pluie parfaite · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Rain"
+    },
+    {
+      "id": "mtouches-2",
+      "nom": "Averse · Argent",
+      "texte": "Finir 10 niveaux en Rain"
+    },
+    {
+      "id": "mfctouches-2",
+      "nom": "Pluie parfaite · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Rain"
+    },
+    {
+      "id": "mtouches-3",
+      "nom": "Averse · Or",
+      "texte": "Finir 50 niveaux en Rain"
+    },
+    {
+      "id": "mfctouches-3",
+      "nom": "Pluie parfaite · Or",
+      "texte": "Full combo sur un niveau de 6★ en Rain"
+    },
+    {
+      "id": "mtambour-1",
+      "nom": "Tambour battant · Bronze",
+      "texte": "Finir un niveau en Thunder"
+    },
+    {
+      "id": "mfctambour-1",
+      "nom": "Coup de tonnerre · Bronze",
+      "texte": "Full combo sur un niveau de 2★ en Thunder"
+    },
+    {
+      "id": "mtambour-2",
+      "nom": "Tambour battant · Argent",
+      "texte": "Finir 10 niveaux en Thunder"
+    },
+    {
+      "id": "mfctambour-2",
+      "nom": "Coup de tonnerre · Argent",
+      "texte": "Full combo sur un niveau de 4★ en Thunder"
+    },
+    {
+      "id": "mtambour-3",
+      "nom": "Tambour battant · Or",
+      "texte": "Finir 50 niveaux en Thunder"
+    },
+    {
+      "id": "mfctambour-3",
+      "nom": "Coup de tonnerre · Or",
+      "texte": "Full combo sur un niveau de 6★ en Thunder"
     }
   ],
   "records": [
     {
+      "id": "pp-total",
+      "nom": "Performance · Tous les jeux",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
       "id": "pp",
-      "nom": "Performance",
+      "nom": "Performance · Orbe",
       "sens": "haut",
       "format": "nombre",
       "unite": "pp",
@@ -712,6 +1156,118 @@
       "nom": "Meilleure précision",
       "sens": "haut",
       "format": "pourcent"
+    },
+    {
+      "id": "pp-touches",
+      "nom": "Performance · Rain",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-tambour",
+      "nom": "Performance · Thunder",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-aiguillage",
+      "nom": "Performance · Rails",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-pulsar",
+      "nom": "Performance · Aegis",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-neotha",
+      "nom": "Performance · Focus",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-valse",
+      "nom": "Performance · Orbit",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-cavale",
+      "nom": "Performance · Dash",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-orbites",
+      "nom": "Performance · Gravity",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-forge",
+      "nom": "Performance · Anvil",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-prisme",
+      "nom": "Performance · Kaleido",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-ricochet",
+      "nom": "Performance · Echo",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-sillage",
+      "nom": "Performance · Glide",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-liane",
+      "nom": "Performance · Swing",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
+    },
+    {
+      "id": "pp-titan",
+      "nom": "Performance · Titan",
+      "sens": "haut",
+      "format": "nombre",
+      "unite": "pp",
+      "mondial": true
     }
   ]
 }

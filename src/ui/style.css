@@ -1,0 +1,687 @@
+/* Orbe 1.6 : les écrans disposés comme ceux d'osu!lazer, habillés en pixel avec le style de NeoDex
+   (sa police, ses cadres .px, ses couleurs : ils suivent le thème choisi dans NeoDex). Tout tient dans la vue du plugin. */
+/* la DA d'Orbe : un observatoire de nuit. Encre de nuit partout, gris mauve pour les cadres, crème pour le texte, un seul accent doré (rare).
+   Les variables de NeoDex sont redéfinies ici : ses cadres .px et ses boutons .btn prennent la palette d'Orbe. */
+.ob6 { --bg0: #0b0910; --ink: #15111d; --out: #050407; --win: #15111d; --field: #0d0b12; --btn: #1b1624; --btnh: #251e30; --line: #2e2838; --line2: #4a4256;
+  --violet: #9c92a8; --magenta: #8fdcc6; --mgl: #c8f3e6; --mgh: #a9e9d6; --pink: #8fdcc6; --lilac: #d8cdb8; --shell: #efe4cf; --muted: #9c92a8; --ph: #5c5468; --navy: #3a3346;
+  --mgr: 240, 181, 74; --d5: 8, 7, 12; --d8: 13, 11, 18; --d12: 19, 16, 26; --d19: 27, 22, 36; --red: #d8cdb8;
+  --acc: #8fdcc6; --gold: #8fdcc6; --acc2: #b79cf0; --acc2d: #4a3a72; --green: #efe4cf;
+  --pan: linear-gradient(180deg, rgba(44, 36, 58, .9), rgba(24, 20, 33, .86)); --pan2: linear-gradient(180deg, rgba(56, 46, 72, .92), rgba(32, 26, 44, .9));
+  position: fixed; inset: 0; z-index: 20; overflow: hidden; background: var(--bg0); color: var(--shell); font: 17px var(--text); user-select: none; -webkit-user-select: none; }
+.ob6 * { box-sizing: border-box; }
+.ob6 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: var(--cp, pointer); }
+.ob6 svg { width: 1.2em; height: 1.2em; display: block; flex: none; }
+.ob6.hidden { display: none; }
+/* les cadres : le cadre pixel de NeoDex, plus un reflet en haut et une ombre en bas (un léger relief) */
+.ob6 .px { --c: var(--line); background: var(--fill, var(--ink)); box-shadow: 0 -3px 0 0 var(--c), 0 3px 0 0 var(--c), -3px 0 0 0 var(--c), 3px 0 0 0 var(--c), inset 0 3px 0 rgba(239, 228, 207, .1), inset 0 -3px 0 rgba(0, 0, 0, .4); }
+.ob6 .btn.main { color: #06201a; text-shadow: none; }
+.ob6 .btn.main svg { color: #06201a !important; }
+.ob6 .btn.main:hover { filter: none; }
+.ob6 .btn.del { --c: var(--line2); --fill: transparent; color: var(--lilac); }
+.ob6 .scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.ob6 .bgImg { position: absolute; inset: 0; background: center / cover no-repeat; }
+.ob6 .scene[hidden], .ob6 .bgImg[hidden] { display: none; }
+/* l'accueil a son propre décor (makeHome), le fond de la map ne sert qu'au choix des maps */
+.ob6 .home { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; display: none; }
+.ob6[data-ecran=menu] .home { display: block; }
+
+/* le fond : le décor en pixels (scene.js), assombri derrière le choix des maps pour que les panneaux se lisent */
+.ob6 .dim { position: absolute; inset: 0; pointer-events: none; background: rgba(var(--d5), 0); transition: background .3s steps(4); }
+.ob6 .dim { background: linear-gradient(180deg, rgba(var(--d5), .35), rgba(var(--d5), 0) 30%, rgba(var(--d5), 0) 70%, rgba(var(--d5), .45)); }
+.ob6[data-ecran=sel] .dim, .ob6[data-ecran=res] .dim { background: rgba(var(--d5), .38); }
+
+/* la barre du haut */
+.ob6 .tb { position: absolute; left: 0; right: 0; top: 0; height: 48px; display: flex; align-items: stretch; background: rgba(var(--d8), .96); border-bottom: 3px solid var(--line); z-index: 30; }
+.ob6 .tbB { width: 50px; display: grid; place-items: center; color: var(--muted); position: relative; }
+.ob6 .tbB:hover { background: rgba(var(--mgr), .14); color: #fff; }
+.ob6 .tbB svg { width: 22px; height: 22px; }
+.ob6 .modes { display: flex; align-items: stretch; margin-left: 6px; padding-left: 6px; border-left: 3px solid var(--line); }
+.ob6 .modeB { width: 44px; display: grid; place-items: center; color: var(--muted); position: relative; }
+.ob6 .modeB svg { width: 22px; height: 22px; }
+.ob6 .modeB:hover { color: #fff; background: rgba(var(--mgr), .1); }
+.ob6 .modeB.on { color: #fff; box-shadow: inset 0 -3px 0 var(--acc2); background: rgba(183, 156, 240, .16); }
+.ob6 .modeB.soon { opacity: .35; }
+.ob6 .tip { position: absolute; top: 54px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--win); padding: 6px 10px; font-size: 15px; color: var(--shell);
+  box-shadow: 0 -3px 0 var(--line2), 0 3px 0 var(--line2), -3px 0 0 var(--line2), 3px 0 0 var(--line2); pointer-events: none; opacity: 0; z-index: 50; }
+.ob6 .tbB:hover .tip, .ob6 .modeB:hover .tip { opacity: 1; }
+.ob6 .tbSp { flex: 1; }
+.ob6 .np { display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); font-size: 15px; max-width: 34vw; }
+.ob6 .np span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .np svg { width: 16px; height: 16px; color: var(--pink); }
+.ob6 .me { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-left: 3px solid var(--line); }
+.ob6 .av { width: 30px; height: 30px; display: grid; place-items: center; font: 12px var(--title); background: var(--gold); color: #06201a; box-shadow: 0 3px 0 var(--out); }
+.ob6 .av.pic { background: var(--btn) center / cover no-repeat; image-rendering: pixelated; }
+.ob6 .me b { display: block; font-size: 16px; line-height: 1.1; font-weight: 600; }
+.ob6 .me small { color: var(--muted); font-size: 14px; }
+.ob6 .clk { display: flex; align-items: center; padding: 0 16px; color: var(--lilac); font-size: 18px; border-left: 3px solid var(--line); }
+
+/* les écrans */
+.ob6 .scr { position: absolute; inset: 48px 0 0 0; opacity: 0; pointer-events: none; transition: opacity .25s steps(5); }
+.ob6 .scr.on { opacity: 1; pointer-events: auto; }
+
+/* le menu principal : le gros orbe en pixels qui bat, puis la rangée de boutons */
+.ob6 .logoW { position: absolute; left: 50%; top: 50%; width: min(46vh, 40vw); aspect-ratio: 1; transform: translate(-50%, -50%); transition: left .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1); z-index: 3; }
+.ob6 .menu.open .logoW { left: 20%; width: min(30vh, 26vw); }
+.ob6 .logo { position: absolute; inset: 0; cursor: var(--cp, pointer); will-change: transform; display: grid; place-items: center; }
+.ob6 .logo canvas { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; pointer-events: none; image-rendering: pixelated; }
+.ob6 .logo span { position: relative; font: calc(min(46vh, 40vw) * .1) var(--title); color: #fff; text-shadow: 4px 4px 0 var(--out), 4px 0 0 var(--out), -4px 0 0 var(--out), 0 -4px 0 var(--out); transition: font-size .45s; }
+.ob6 .menu.open .logo span { font-size: calc(min(30vh, 26vw) * .1); }
+.ob6 .logoHint { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); color: var(--cream, #efe4cf); font-size: 17px; text-shadow: 2px 2px 0 #000; background: rgba(20, 16, 28, .7); padding: 4px 12px; transition: opacity .3s; }
+.ob6 .menu.open .logoHint { opacity: 0; }
+.ob6 .mBar { position: absolute; left: 0; right: 0; top: 50%; height: 112px; transform: translateY(-50%) scaleY(0); background: linear-gradient(180deg, rgba(48, 38, 66, .85), rgba(24, 19, 34, .85));
+  border-top: 3px solid var(--line); border-bottom: 3px solid var(--line); display: flex; align-items: center; gap: 12px; padding-left: calc(20% + min(15vh, 13vw) + 28px); transition: transform .3s steps(6); z-index: 2; }
+.ob6 .menu.open .mBar { transform: translateY(-50%) scaleY(1); }
+.ob6 .mB { --fill: var(--btn); --c: var(--line2); width: 140px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; opacity: 0; transition: opacity .2s steps(4); }
+.ob6 .menu.open .mB { opacity: 1; }
+.ob6 .mB svg { width: 28px; height: 28px; color: var(--k, #fff); }
+.ob6 .mB span { font: 11px var(--title); }
+.ob6 .mB:hover, .ob6 .mB.kb { --fill: var(--btnh); --c: var(--gold); transform: translateY(-3px); }
+
+/* le choix des maps */
+.ob6 .sel { display: flex; }
+.ob6 .left { width: 44%; padding: 16px 0 74px 14px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ob6 .wedge { --fill: var(--pan); overflow: hidden; margin: 3px; }
+.ob6 .wCov { height: 120px; position: relative; background: center / cover no-repeat; }
+.ob6 .wCov::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(36, 30, 48, 1), rgba(36, 30, 48, 0) 70%); }
+.ob6 .wStar { position: absolute; right: 16px; top: 14px; z-index: 1; display: flex; align-items: center; gap: 6px; padding: 4px 9px; font: 11px var(--title); color: #06201a; box-shadow: 0 3px 0 var(--out); }
+.ob6 .wStar svg { width: 14px; height: 14px; }
+.ob6 .wBody { padding: 0 20px 16px; margin-top: -50px; position: relative; z-index: 1; }
+.ob6 .wTitle { font: 18px/1.3 var(--title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 3px 3px 0 var(--out); }
+.ob6 .wArt { color: var(--lilac); font-size: 18px; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .wDiff { margin-top: 6px; font-size: 17px; }
+.ob6 .wDiff b { color: var(--pink); font-weight: 600; }
+.ob6 .wStats { display: flex; gap: 18px; margin-top: 10px; color: var(--lilac); font-size: 17px; flex-wrap: wrap; }
+.ob6 .wStats span { display: flex; align-items: center; gap: 6px; }
+.ob6 .wStats svg { width: 16px; height: 16px; color: var(--acc2); }
+.ob6 .wBars { display: grid; grid-template-columns: auto 1fr 36px; gap: 6px 12px; align-items: center; margin-top: 12px; font-size: 15px; color: var(--muted); }
+.ob6 .wBars i { display: block; height: 9px; background: var(--field); box-shadow: inset 0 0 0 2px var(--line); }
+.ob6 .wBars i b { display: block; height: 100%; background: var(--lilac); transition: width .3s steps(8); }
+.ob6 .wBars em { font-style: normal; color: var(--shell); text-align: right; }
+.ob6 .lb { flex: 1; min-height: 0; margin-right: 12px; display: flex; flex-direction: column; }
+.ob6 .lbTabs { display: flex; gap: 18px; padding: 0 6px 10px; font: 10px var(--title); color: var(--muted); }
+.ob6 .lbTabs b { color: var(--muted); padding-bottom: 6px; font-weight: 400; cursor: pointer; }
+.ob6 .lbTabs b:hover { color: #fff; }
+.ob6 .lbTabs b.on { color: #fff; box-shadow: 0 6px 0 -3px var(--acc2); }
+.ob6 .lbList { flex: 1; overflow-y: auto; padding: 3px 6px 3px 3px; display: flex; flex-direction: column; gap: 9px; scrollbar-width: thin; }
+.ob6 .sc { --fill: var(--pan); display: grid; grid-template-columns: 30px 52px 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; margin: 0 3px; animation: obIn .3s steps(4) both; }
+.ob6 .sc .n { color: var(--muted); font-size: 15px; text-align: right; }
+.ob6 .sc .nm { min-width: 0; }
+.ob6 .sc .nm b { display: block; font-size: 17px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .sc .nm small { color: var(--muted); font-size: 14px; }
+.ob6 .sc .pts { text-align: right; }
+.ob6 .sc .rp { display: flex; gap: 6px; margin-top: 4px; }
+.ob6 .sc .rp button { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font: inherit; font-size: 14px; color: var(--muted); background: rgba(255,255,255,.06); border: 0; cursor: var(--cp, pointer); }
+.ob6 .sc .rp button:hover, .ob6 .sc .rp button:focus-visible { color: #fff; background: rgba(255,255,255,.18); }
+.ob6 .sc .rp svg { width: 12px; height: 12px; }
+.ob6 .sc .pts b { display: block; font-size: 20px; }
+.ob6 .sc .pts small { color: var(--muted); font-size: 14px; }
+.ob6 .lbNone { color: var(--muted); padding: 14px 8px; font-size: 17px; }
+/* la note (SS à D) : une plaque dessinée (src/img-notes.js), les images posées par src/main.js ; le texte reste pour les lecteurs d'écran */
+.ob6 .gr { flex: none; display: block; width: 52px; height: 34px; font-size: 0; image-rendering: pixelated; }
+
+.ob6 .right { flex: 1; position: relative; min-width: 0; }
+.ob6 .filt { position: absolute; top: 0; right: 0; left: 0; z-index: 4; padding: 14px 18px 12px 22px; background: linear-gradient(180deg, #2a2238, #1a1524); border-bottom: 3px solid var(--line); border-left: 3px solid var(--line); }
+.ob6 .srch { display: flex; align-items: center; gap: 10px; background: var(--field); box-shadow: inset 0 0 0 3px var(--line); padding: 0 12px; height: 42px; }
+.ob6 .srch:focus-within { box-shadow: inset 0 0 0 3px var(--violet); }
+.ob6 .srch svg { width: 18px; height: 18px; color: var(--muted); }
+.ob6 .srch input { flex: 1; background: none; border: 0; outline: 0; color: #fff; font: 18px var(--text); min-width: 0; user-select: text; }
+.ob6 .srch input::placeholder { color: var(--ph); }
+.ob6 .fRow { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 16px; color: var(--muted); flex-wrap: wrap; }
+.ob6 .fRow label { display: flex; align-items: center; gap: 8px; }
+.ob6 .dd { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.ob6 .ddW { position: relative; }
+.ob6 .ddF { min-width: 190px; height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border: 0; color: #fff; font: 16px var(--text); cursor: var(--cp, pointer);
+  background: linear-gradient(180deg, rgba(64, 52, 84, .95), rgba(40, 32, 54, .95)); box-shadow: inset 0 0 0 3px var(--line2), inset 0 6px 0 rgba(239, 228, 207, .06); }
+.ob6 .ddF i { width: 10px; height: 6px; background: var(--acc2); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .12s steps(2); }
+.ob6 .ddF:hover { box-shadow: inset 0 0 0 3px var(--acc2), inset 0 6px 0 rgba(239, 228, 207, .08); }
+.ob6 .ddW.open .ddF { box-shadow: inset 0 0 0 3px var(--gold); }
+.ob6 .ddW.open .ddF i { transform: rotate(180deg); background: var(--gold); }
+.ob6 .ddL { --fill: rgba(30, 24, 42, .98); --c: var(--line2); position: absolute; left: 3px; top: 40px; z-index: 20; min-width: calc(100% - 6px); max-height: 360px; overflow: auto; display: none; padding: 5px 0; }
+.ob6 .ddW.open .ddL { display: block; }
+.ob6 .ddO { display: block; width: 100%; text-align: left; padding: 6px 14px; border: 0; background: none; color: var(--muted); font: 16px var(--text); cursor: var(--cp, pointer); white-space: nowrap; }
+.ob6 .ddO:hover { background: rgba(183, 156, 240, .16); color: #fff; box-shadow: inset 4px 0 0 var(--acc2); }
+.ob6 .ddO.on { color: var(--gold); }
+.ob6 .fCount { margin-left: auto; }
+.ob6 .car { position: absolute; inset: 0; overflow: hidden; }
+.ob6 .it { position: absolute; left: 30px; right: 18px; will-change: transform; }
+.ob6 .cBar { position: absolute; top: 0; right: 0; bottom: 0; width: 18px; z-index: 3; cursor: var(--cp, pointer); }
+.ob6 .cBar::before { content: ''; position: absolute; top: 20px; bottom: 20px; left: 7px; width: 4px; background: rgba(239, 228, 207, .12); }
+.ob6 .cBar i { position: absolute; top: 0; left: 5px; width: 8px; background: var(--acc2); box-shadow: 2px 2px 0 var(--out); }
+.ob6 .cBar:hover i, .ob6 .cBar.on i { background: #e4d6ff; }
+.ob6 .set { --fill: var(--pan); --c: var(--line2); height: 84px; overflow: hidden; position: relative; cursor: var(--cp, pointer); margin: 3px; }
+.ob6 .set .cov { position: absolute; inset: 0; background: center / cover no-repeat; }
+.ob6 .diff { position: relative; overflow: hidden; }
+.ob6 .diff > :not(.cov) { position: relative; }
+.ob6 .diff .cov { position: absolute; inset: 0; background: center / cover no-repeat; opacity: .26; filter: saturate(.55); }
+.ob6 .diff:hover .cov { opacity: .45; } .ob6 .diff.on .cov { opacity: .6; filter: none; }
+.ob6 .diff .cov::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28, 22, 38, .95) 0%, rgba(28, 22, 38, .7) 45%, rgba(28, 22, 38, .3)); }
+.ob6 .cov.pix, .ob6 .wCov.pix, .ob6 .cv.pix { image-rendering: pixelated; }
+.ob6 .set .cov::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 16, 28, .92) 0%, rgba(20, 16, 28, .55) 50%, rgba(20, 16, 28, .1)); }
+.ob6 .set.on .cov::after { background: linear-gradient(90deg, rgba(30, 22, 40, .85) 0%, rgba(30, 22, 40, .35) 50%, transparent); }
+.ob6 .set:hover { --c: var(--acc2); }
+.ob6 .set.on { --c: var(--pink); }
+.ob6 .set .in { position: relative; padding: 12px 18px; }
+.ob6 .set b { display: block; font: 13px/1.5 var(--title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 2px 2px 0 var(--out); }
+.ob6 .set small { display: block; color: var(--lilac); font-size: 16px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .dots { display: flex; gap: 5px; margin-top: 7px; }
+.ob6 .dots i { width: 9px; height: 9px; box-shadow: 0 2px 0 var(--out); }
+.ob6 .diff { --fill: var(--pan2); --c: var(--line); height: 56px; margin: 3px 3px 3px 34px; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 12px; cursor: var(--cp, pointer); border-left: 6px solid var(--k, #fff); }
+.ob6 .diff:hover { --c: var(--violet); }
+.ob6 .diff.on { --fill: #2c2433; --c: var(--gold); color: #fff; }
+.ob6 .diff.one { height: 64px; margin-left: 3px; }
+.ob6 .diff.on small { color: var(--lilac); }
+.ob6 .diff .st { display: flex; align-items: center; gap: 5px; padding: 4px 8px; font: 10px var(--title); color: #06201a; flex: none; box-shadow: 0 2px 0 var(--out); }
+.ob6 .diff .st svg { width: 12px; height: 12px; }
+.ob6 .diff .dn { flex: 1; min-width: 0; }
+.ob6 .diff .dn b { display: block; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .diff .dn small { color: var(--muted); font-size: 14px; }
+.ob6 .grp { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 16px; color: #fff; font: 11px var(--title); text-shadow: 2px 2px 0 var(--out);
+  background: linear-gradient(90deg, rgba(183, 156, 240, .22), rgba(183, 156, 240, .04) 60%, transparent); box-shadow: inset 5px 0 0 var(--acc2); }
+.ob6 .grp i { flex: 1; height: 3px; background: repeating-linear-gradient(90deg, rgba(183, 156, 240, .35) 0 6px, transparent 6px 10px); }
+.ob6 .grp small { order: 3; color: #06201a; background: var(--acc2); font: 15px var(--text); padding: 1px 9px; text-shadow: none; box-shadow: 2px 2px 0 var(--out); }
+.ob6 .empty { position: absolute; left: 30px; right: 30px; top: 50%; text-align: center; color: var(--muted); font-size: 18px; }
+
+/* le pied de page */
+.ob6 .ft { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; display: flex; align-items: center; gap: 4px; padding: 0 6px; background: rgba(var(--d8), .96); border-top: 3px solid var(--line); z-index: 10; }
+.ob6 .ft .btn { height: 44px; }
+.ob6 .ft .btn kbd { font-size: 8px; padding: 4px 5px; margin-left: 2px; }
+.ob6 .ft .btn svg { width: 18px; height: 18px; color: var(--k, #fff); }
+.ob6 .ftMods { display: flex; align-items: center; gap: 6px; margin-left: 12px; }
+.ob6 .mTag { padding: 5px 7px; font: 9px var(--title); background: var(--gold); color: #06201a; box-shadow: 0 2px 0 var(--out); }
+.ob6 .ftMul { margin-left: auto; padding: 0 16px; display: flex; align-items: center; color: var(--muted); font-size: 16px; }
+.ob6 .ftMul b { color: #fff; margin-left: 8px; font: 11px var(--title); }
+
+/* le panneau des mods, qui monte du bas */
+.ob6 .modsP { --fill: rgb(var(--d8)); --c: var(--line2); position: absolute; left: 3px; right: 3px; bottom: 63px; padding: 20px 30px 24px; transform: translateY(115%); transition: transform .3s steps(6); z-index: 9; }
+.ob6 .modsP.on { transform: none; }
+.ob6 .modsP h3 { margin: 0 0 8px; font: 14px var(--title); color: var(--acc2); }
+.ob6 .modsP p { margin: 0 0 14px; color: var(--shell); font-size: 18px; min-height: 1.3em; }
+.ob6 .mCols { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 14px; max-height: min(62vh, 100vh - 335px, 640px); overflow: auto; }
+.ob6 .daBox { display: none; gap: 22px; margin-top: 14px; padding-top: 12px; border-top: 3px solid var(--line); }
+.ob6 .daBox.on { display: flex; flex-wrap: wrap; }
+.ob6 .daBox label { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 16px; }
+.ob6 .daBox b { color: #fff; min-width: 34px; font-weight: 400; }
+.ob6 .daBox input { width: 140px; accent-color: var(--acc2); }
+.ob6 .mCol h4 { margin: 0 0 12px; padding: 7px 10px 6px; font: 10px var(--title); color: #06201a; background: var(--k); box-shadow: 3px 3px 0 var(--out); display: flex; justify-content: space-between; }
+.ob6 .mList { display: flex; flex-direction: column; gap: 9px; }
+.ob6 .mod { --fill: var(--btn); --c: var(--line2); display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 12px; padding: 6px 10px; margin: 0 3px; text-align: left; }
+.ob6 .mod:hover { --fill: var(--btnh); --c: var(--k); transform: translateX(3px); }
+.ob6 .mod { transition: transform .12s steps(3); }
+.ob6 .mod:active { transform: translateX(3px) translateY(2px); }
+.ob6 .mod .mT { height: 32px; display: grid; place-items: center; font: 11px var(--title); background: var(--field); color: var(--lilac); }
+.ob6 .mod.on { --c: var(--k); --fill: color-mix(in srgb, var(--k) 18%, var(--btn)); }
+.ob6 .mod.on .mT { background: var(--k); color: #06201a; }
+.ob6 .mod.on b { color: #fff; }
+.ob6 .mod b { display: block; font-size: 17px; font-weight: 600; }
+.ob6 .mod small { color: var(--muted); font-size: 14px; line-height: 1.2; display: block; }
+
+/* le panneau des réglages, qui glisse depuis la gauche */
+.ob6 .side { position: absolute; top: 48px; bottom: 0; left: 0; width: min(580px, 94vw); background: rgba(var(--d8), .98); border-right: 3px solid var(--line2); z-index: 25;
+  transform: translateX(-105%); transition: transform .3s steps(6); display: flex; flex-direction: column; }
+.ob6 .side.on { transform: none; }
+.ob6 .sideH { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 10px; }
+.ob6 .sideH h2 { margin: 0; font: 16px var(--title); color: var(--acc2); }
+.ob6 .sideH p { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+.ob6 .sideB { flex: 1; overflow-y: auto; padding: 8px 18px 30px; scrollbar-width: thin; }
+.ob6 .sideB > * { margin-bottom: 16px; }
+.ob6 .shade { position: absolute; inset: 48px 0 0 0; background: rgba(var(--d5), .55); opacity: 0; pointer-events: none; transition: opacity .25s steps(5); z-index: 24; }
+.ob6 .shade.on { opacity: 1; pointer-events: auto; }
+
+/* l'écran d'import : NeoMusic, le catalogue osu!, tes fichiers */
+.ob6 .imp { position: absolute; inset: 48px 0 0 0; z-index: 26; background: rgba(var(--d5), .84); display: flex; flex-direction: column; transform: translateY(103%); transition: transform .3s steps(6); }
+.ob6 .imp.on { transform: none; }
+.ob6 .impH { display: flex; align-items: center; gap: 6px; padding: 24px 18px 0; border-bottom: 3px solid var(--line); }
+.ob6 .impH h2 { margin: 0 18px 12px 4px; font: 16px var(--title); }
+.ob6 .tabB { padding: 12px 16px; color: var(--muted); font: 10px var(--title); }
+.ob6 .tabB:hover { color: #fff; }
+.ob6 .tabB.on { color: #fff; box-shadow: inset 0 -3px 0 var(--acc2); background: rgba(183, 156, 240, .14); }
+.ob6 .impH .sp { flex: 1; }
+.ob6 .impBar { display: flex; align-items: center; gap: 12px; padding: 14px 18px 8px; flex-wrap: wrap; }
+.ob6 .impBar .srch { flex: 1; min-width: 240px; }
+.ob6 .chk { display: flex; align-items: center; gap: 8px; color: var(--lilac); font-size: 16px; cursor: var(--cp, pointer); }
+.ob6 .chk input { accent-color: var(--magenta); width: 18px; height: 18px; }
+.ob6 .impMsg { padding: 0 18px 8px; color: var(--pink); font-size: 16px; min-height: 30px; }
+.ob6 .impList { flex: 1; overflow-y: auto; padding: 3px 18px 24px; scrollbar-width: thin; }
+.ob6 .impGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; padding: 3px; }
+.ob6 .tr { --fill: var(--pan); --c: var(--line); display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; padding: 8px 10px; margin: 3px 3px 9px; }
+.ob6 .tr.in { --c: var(--gold); }
+.ob6 .tr .th { width: 64px; height: 48px; background: var(--field) center/cover; display: grid; place-items: center; color: var(--line2); }
+.ob6 .tr b { display: block; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .tr small { display: block; color: var(--muted); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .tr .inTag { color: var(--gold); font: 8px var(--title); margin-right: 8px; }
+.ob6 .tr .btn, .ob6 .bm .btn { height: 36px; padding: 0 12px; font-size: 15px; }
+.ob6 .bm { --fill: var(--pan); --c: var(--line); display: flex; flex-direction: column; overflow: hidden; margin: 3px; }
+.ob6 .bm.in { --c: var(--gold); }
+.ob6 .bm .cv { height: 92px; background: var(--field) center/cover; position: relative; }
+.ob6 .bm .cv .stt { position: absolute; left: 8px; top: 8px; padding: 4px 6px; font: 8px var(--title); background: var(--out); color: var(--gold); }
+.ob6 .bm .cv .pl { position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; display: grid; place-items: center; background: rgba(var(--d5), .85); color: #fff; box-shadow: 0 0 0 3px var(--line2); }
+.ob6 .bm .cv .pl:hover, .ob6 .bm .cv .pl.on { box-shadow: 0 0 0 3px var(--pink); }
+.ob6 .bm .bd { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ob6 .bm .bd b { font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .bm .bd small { color: var(--muted); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .bm .row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.ob6 .bm .row .dots { margin: 0; flex: 1; flex-wrap: wrap; }
+.ob6 .impFiles { display: grid; gap: 16px; max-width: 760px; }
+.ob6 .impFiles .row:has(#rhMuList), .ob6 .impFiles .row:has(#rhStars), .ob6 .impFiles label:has(#rhStars), .ob6 #obOsuWeb { display: none !important; }
+.ob6 .fRow2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ob6 .fRow2 .srch { flex: 1; min-width: 300px; }
+.ob6 .hintI { color: var(--muted); font-size: 16px; }
+.ob6 .impFiles h3 { margin: 6px 0 0; font: 11px var(--title); color: var(--acc2); }
+
+/* les résultats */
+.ob6 .res { display: flex; align-items: center; justify-content: center; gap: 5vw; padding: 20px 40px 80px; }
+.ob6 .rRing { width: min(46vh, 34vw); aspect-ratio: 1; position: relative; flex: none; }
+.ob6 .rRing canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+.ob6 .gr.rGr { position: absolute; inset: 0; margin: auto; width: 76%; height: auto; aspect-ratio: 4 / 3; animation: obPop .5s .9s steps(5) both; }
+.ob6 .rInfo { min-width: 320px; max-width: 540px; flex: 1; }
+.ob6 .rT { font: 18px/1.4 var(--title); text-shadow: 3px 3px 0 var(--out); }
+.ob6 .rD { color: var(--lilac); margin-top: 6px; font-size: 18px; }
+.ob6 .rScore { font-size: 72px; margin: 14px 0 4px; color: #fff; text-shadow: 4px 4px 0 var(--out); }
+.ob6 .rGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.ob6 .rGrid div { --fill: var(--pan); padding: 10px 14px; margin: 3px; animation: obIn .3s steps(4) both; }
+.ob6 .rGrid small { display: block; color: var(--muted); font-size: 15px; }
+.ob6 .rGrid b { font-size: 26px; }
+
+/* la partie : si le plein écran est refusé, le jeu prend quand même toute la vue */
+.obPlay .gameBox { position: fixed !important; inset: 0 !important; z-index: 40; margin: 0 !important; padding: 0 !important; display: grid; place-items: center; background: #05010b !important; max-width: none !important; }
+.obPlay .gameBox > canvas#gc { width: var(--obw, auto) !important; height: var(--obh, 100%) !important; max-width: none !important; max-height: none !important; }  /* la taille vient d'obFit : entière, sans rien couper */
+
+/* le bandeau des consignes du tutoriel, au-dessus du jeu (ici : cette feuille remplace celle de legacy.js) */
+#obTuto{position:absolute;left:50%;top:8%;transform:translateX(-50%);z-index:30;max-width:min(860px,86%);padding:12px 20px;background:rgba(13,11,18,.92);border:3px solid #8fdcc6;box-shadow:4px 4px 0 rgba(0,0,0,.5);color:#efe4cf;font:20px/1.35 var(--text);text-align:center;text-wrap:balance;pointer-events:none;image-rendering:pixelated}
+#obTuto[hidden]{display:none}
+
+@keyframes obIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@keyframes obPop { from { opacity: 0; transform: scale(1.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ob6 *, .ob6 *::before { transition-duration: .01s !important; animation-duration: .01s !important; } }
+
+/* les réglages de l'ancien Orbe, mis dans le panneau : sans les petites icônes, curseurs et menus aux couleurs d'Orbe */
+.ob6 .pxI { display: none !important; }
+.ob6 .side button:not(.tbB):not(.tg):not(.sNav):not(.ddF):not(.ddO) { font: 16px var(--text) !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--shell); background: var(--btn); border: 0; padding: 6px 12px; cursor: pointer;
+  box-shadow: 0 -3px 0 var(--line2), 0 3px 0 var(--line2), -3px 0 0 var(--line2), 3px 0 0 var(--line2); margin: 4px 6px; }
+.ob6 .side button:not(.tbB):not(.tg):not(.sNav):not(.ddF):not(.ddO):hover { background: var(--btnh); box-shadow: 0 -3px 0 var(--gold), 0 3px 0 var(--gold), -3px 0 0 var(--gold), 3px 0 0 var(--gold); }
+.ob6 .side select { appearance: none; background: var(--btn); color: var(--shell); border: 0; font: 16px var(--text); padding: 4px 26px 4px 10px; cursor: pointer; outline: 0;
+  box-shadow: inset 0 0 0 3px var(--line2); background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(-45deg, transparent 50%, var(--gold) 50%);
+  background-position: right 12px center, right 7px center; background-size: 5px 5px; background-repeat: no-repeat; }
+.ob6 .side select:hover, .ob6 .side select:focus { box-shadow: inset 0 0 0 3px var(--gold); }
+.ob6 .side input[type=range], .ob6 .fStar input[type=range], .ob6 .daBox input[type=range], .ob6 .lPan input[type=range] { appearance: none; height: 18px; background: transparent; cursor: pointer; }
+.ob6 .side input[type=range]::-webkit-slider-runnable-track, .ob6 .fStar input[type=range]::-webkit-slider-runnable-track, .ob6 .daBox input[type=range]::-webkit-slider-runnable-track, .ob6 .lPan input[type=range]::-webkit-slider-runnable-track { height: 6px; background: var(--line2); }
+.ob6 .side input[type=range]::-webkit-slider-thumb, .ob6 .fStar input[type=range]::-webkit-slider-thumb, .ob6 .daBox input[type=range]::-webkit-slider-thumb, .ob6 .lPan input[type=range]::-webkit-slider-thumb { appearance: none; width: 12px; height: 18px; margin-top: -6px; background: var(--gold); box-shadow: 0 0 0 3px var(--out); }
+.ob6 .side input[type=checkbox] { accent-color: var(--gold); }
+/* les images du skin osu! dans les menus */
+.ob6 .skP { image-rendering: auto; object-fit: contain; }
+.ob6 .mod .skP { width: 46px; height: 46px; flex: none; }
+.ob6 .skTag { height: 30px; width: auto; }
+
+.ob6 .modsP .mod { grid-template-columns: 40px 1fr; gap: 10px; padding: 4px 8px; }
+.ob6 .modsP .mod .mT { height: 26px; font-size: 10px; }
+.ob6 .modsP .mod b { font-size: 17px; }
+.ob6 .modsP .mList { gap: 6px; }
+
+/* les boutons : un peu de lumière et de relief au survol, enfoncés au clic */
+.ob6 .btn { transition: transform .12s steps(3), filter .12s steps(3); }
+.ob6 .btn:hover { transform: translateY(-2px); filter: brightness(1.15); --c: var(--acc2); }
+.ob6 .btn.main:hover { filter: brightness(1.08); --c: #ffe3a6; }
+.ob6 .btn:active { transform: translateY(1px); filter: brightness(.95); }
+.ob6 .set, .ob6 .diff { transition: filter .12s steps(3); }
+.ob6 .set:hover, .ob6 .diff:hover { filter: brightness(1.12); }
+.ob6 .mB:hover svg, .ob6 .mB.kb svg { color: var(--gold); }
+
+/* les réglages façon lazer : une colonne d'icônes, la recherche, une ligne par réglage */
+.ob6 .setP { display: grid; grid-template-columns: 58px 1fr; grid-template-rows: minmax(0, 1fr); padding: 0; }
+.ob6 .setNav { display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; padding: 10px 0; background: rgba(0, 0, 0, .28); box-shadow: inset -3px 0 0 var(--line); align-items: center; }
+.ob6 .sNav { width: 44px; flex: 0 1 46px; min-height: 32px; display: grid; place-items: center; border: 0; background: none; color: var(--muted); cursor: var(--cp, pointer); }
+.ob6 .sNav svg { width: 22px; height: 22px; }
+.ob6 .sNav:hover { color: #fff; background: rgba(183, 156, 240, .14); }
+.ob6 .sNav.on { color: var(--gold); box-shadow: inset 4px 0 0 var(--gold); background: rgba(240, 181, 74, .1); }
+.ob6 .setMain { display: flex; flex-direction: column; min-height: 0; padding: 22px 22px 0 24px; }
+.ob6 .setQW { margin: 4px 0 12px; }
+.ob6 .setQ { width: 100%; box-sizing: border-box; height: 38px; padding: 0 14px; border: 0; outline: 0; color: #fff; font: 17px var(--text); background: rgba(0, 0, 0, .35); box-shadow: inset 0 0 0 3px var(--line2); }
+.ob6 .setQ:focus { box-shadow: inset 0 0 0 3px var(--acc2); }
+.ob6 .setB { flex: 1; overflow: auto; padding: 0 6px 40px 0; }
+.ob6 .sSec { padding: 10px 0 18px; }
+.ob6 .sSec h3 { margin: 6px 0 10px; font: 12px var(--title); color: var(--acc2); text-shadow: 2px 2px 0 var(--out); display: flex; align-items: center; gap: 12px; }
+.ob6 .sSec h3::after { content: ''; flex: 1; height: 3px; background: repeating-linear-gradient(90deg, rgba(183, 156, 240, .3) 0 6px, transparent 6px 10px); }
+.ob6 .sRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 42px; padding: 4px 10px; font-size: 17px; color: var(--shell); }
+.ob6 .sRow:hover { background: rgba(183, 156, 240, .08); box-shadow: inset 3px 0 0 var(--acc2); }
+.ob6 .sRow .ddF { min-width: 200px; }
+.ob6 .sRow input[type=number] { width: 90px; height: 32px; border: 0; color: #fff; font: 16px var(--text); padding: 0 8px; background: rgba(0, 0, 0, .35); box-shadow: inset 0 0 0 3px var(--line2); }
+.ob6 .sTg { cursor: var(--cp, pointer); }
+.ob6 .tg { position: relative; width: 46px; height: 24px; flex: none; border: 0; padding: 0; cursor: var(--cp, pointer); background: rgba(0, 0, 0, .45); box-shadow: inset 0 0 0 3px var(--line2); transition: background .12s steps(2); }
+.ob6 .tg i { position: absolute; left: 5px; top: 5px; width: 14px; height: 14px; background: var(--muted); transition: transform .12s steps(3), background .12s steps(2); }
+.ob6 .tg[aria-pressed=true] { background: rgba(240, 181, 74, .25); box-shadow: inset 0 0 0 3px var(--gold); }
+.ob6 .tg[aria-pressed=true] i { transform: translateX(22px); background: var(--gold); }
+.ob6 .sRg { flex-direction: column; align-items: stretch; gap: 4px; padding-top: 8px; padding-bottom: 8px; }
+.ob6 .sTop { display: flex; justify-content: space-between; }
+.ob6 .sV { color: var(--gold); font-weight: 600; }
+.ob6 .sRg input[type=range] { width: 100%; margin: 0; }
+.ob6 .sRowB { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 10px 10px; }
+.ob6 .sKeys .rhKeys { font-size: 0; display: flex; gap: 6px; }
+.ob6 .sKeys button { margin: 0 !important; }
+.ob6 .sKeys { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ob6 .sKey { min-width: 46px; padding: 4px 8px; font-size: 15px; }
+/* la profondeur de l'accueil : le décor suit un peu la souris (réglage « Profondeur des menus ») */
+.ob6 .scene { transition: transform .25s ease-out; }
+/* le multiplicateur de chaque mod, sous son nom */
+.ob6 .mod .mMul { display: block; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ob6 .mod.on .mMul { color: inherit; opacity: .8; }
+.ob6 .rateBox label[hidden] { display: none; }
+.ob6 .sCal { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* l'écran de résultats façon lazer : l'anneau et le score en haut, les statistiques dessous */
+.ob6 .res { flex-direction: column; gap: 18px; overflow-y: auto; justify-content: flex-start; padding-top: 4vh; }
+.ob6 .res .rTop { display: flex; align-items: center; justify-content: center; gap: 5vw; width: 100%; }
+.ob6 .res .rRing { width: min(40vh, 30vw); }
+.ob6 .res .rRing canvas { image-rendering: pixelated; }
+.ob6 .res .rGrid { grid-template-columns: repeat(3, 1fr); }
+.ob6 .res .rStats { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 16px; width: min(1400px, 96%); }
+.ob6 .res .rPan { --fill: var(--pan); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.ob6 .res .rPan small { color: var(--muted); font-size: 15px; }
+.ob6 .res .rPan em { font-style: normal; color: var(--lilac); font-size: 15px; }
+.ob6 .res .rPan canvas { width: 100%; height: auto; }
+.ob6 .lbList .sc { cursor: var(--cp, pointer); }
+
+/* le filtre d'étoiles (de … à …) et les collections */
+.ob6 .fStar { gap: 10px; align-items: center; }
+.ob6 .fStar span { color: var(--muted); }
+.ob6 .fStar input { flex: 1; }
+.ob6 .fStar .sRng { min-width: 92px; color: var(--gold, #8fdcc6); font-variant-numeric: tabular-nums; }
+.ob6 .wColl { position: relative; margin-top: 8px; }
+.ob6 .wCollB { height: 30px; font-size: 14px; }
+.ob6 .collPop { --fill: rgb(var(--d8)); position: absolute; left: 0; top: 34px; z-index: 30; min-width: 220px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.ob6 .collPop[hidden] { display: none; }
+.ob6 .ft .btn[hidden] { display: none; }
+.ob6 .collIt { all: unset; cursor: var(--cp, pointer); padding: 6px 10px; color: var(--shell); }
+.ob6 .collIt:hover { background: rgba(255,255,255,.08); }
+.ob6 .collIt.on { color: var(--gold, #8fdcc6); } .ob6 .collIt.on::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: currentColor; }
+.ob6 .collNew { margin-top: 4px; padding: 6px 8px; background: rgba(0,0,0,.35); border: 2px solid var(--line); color: var(--shell); font: inherit; }
+
+/* les préréglages de mods */
+.ob6 .presBox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.ob6 .presBox > span { color: var(--muted); margin-right: 4px; }
+.ob6 .presBox .btn { height: 28px; font-size: 13px; padding: 0 10px; }
+.ob6 .presBox .collNew { margin: 0; min-width: 270px; }
+
+.ob6 .rEng { color: var(--lilac); margin-top: 4px; font-size: 15px; }
+.ob6 .rAdj { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .ob6 .rAdj .btn { font-size: 14px; }
+
+/* un mod sans effet dans le mode choisi */
+.ob6 .mod.off { opacity: .32; pointer-events: none; filter: grayscale(1); }
+
+/* la page de chargement : l'image de la map en grand, les réglages à droite, la barre tout en bas ; elle reste pendant une partie du moteur natif */
+.ob6 .scr.load { inset: 0; z-index: 35; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; padding: 0 48px 110px 64px; }
+.ob6[data-ecran=load] .tb { display: none; }
+.ob6 .lG { min-width: 0; display: grid; gap: 30px; }
+.ob6 .lCov { height: clamp(220px, 46vh, 520px); background: center / cover no-repeat; position: relative; box-shadow: 0 8px 0 rgba(0, 0, 0, .4); animation: obBandes .45s steps(9) both; }
+.ob6 .lCov.pix, .ob6 .pAv { image-rendering: pixelated; }
+.ob6 .lCov::after { content: ''; position: absolute; inset: auto 0 0 0; height: 180px; background: rgb(var(--d8)); opacity: .9; -webkit-mask: var(--trG) repeat-x bottom; mask: var(--trG) repeat-x bottom; }
+.ob6 .lT { position: absolute; left: 26px; right: 26px; bottom: 22px; z-index: 1; font: clamp(24px, 2.7vw, 44px)/1.25 var(--title); color: #fff; text-shadow: 4px 4px 0 var(--out); overflow-wrap: anywhere; }
+.ob6 .lT.long { font-size: clamp(16px, 1.7vw, 28px); }
+.ob6 .lFaits { display: flex; flex-wrap: wrap; gap: 12px 34px; }
+.ob6 .lFaits div { display: grid; gap: 4px; padding-left: 12px; box-shadow: inset 4px 0 0 var(--k, var(--line2)); }
+.ob6 .lFaits b { font: 18px var(--title); color: #fff; } .ob6 .lFaits div:first-child b { color: var(--acc); }
+.ob6 .lFaits small { font-size: 17px; color: var(--lilac); }
+.ob6 .load .how { padding: 0; }
+.ob6 .lM { font: 16px var(--text); color: var(--muted); }
+.ob6 .lMods { font: 11px var(--title); color: #06201a; background: var(--gold); justify-self: start; align-self: flex-start; padding: 6px 10px; margin-bottom: 8px; box-shadow: 0 3px 0 var(--out); }
+.ob6 .lBas { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 64px 34px; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
+.ob6 .lEt { font: 13px var(--title); color: var(--shell); } .ob6 .lEt span { display: none; }
+.ob6 .load:not(.parti) .l1, .ob6 .load.parti:not(.natif) .l2, .ob6 .load.natif .l3 { display: inline; }
+.ob6 .lKey { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 17px; }
+.ob6 .lBar { grid-column: 1 / -1; height: 14px; background: rgba(183, 156, 240, .14); -webkit-mask: repeating-linear-gradient(90deg, #000 0 14px, transparent 14px 18px); mask: repeating-linear-gradient(90deg, #000 0 14px, transparent 14px 18px); }
+.ob6 .lBar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6b5aa6, #b79cf0 45%, #8fdcc6); }
+.ob6 .load.parti .lBar i { width: 100% !important; } .ob6 .load.parti .lPan { display: none; }
+@keyframes obBandes { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 -10px 0); } }
+@media (max-width: 1100px) { .ob6 .scr.load { grid-template-columns: 1fr 260px; padding: 0 24px 100px; gap: 24px; } .ob6 .lBas { padding: 0 24px 24px; } }
+@media (max-height: 800px) { .ob6 .lG { gap: 14px; } .ob6 .lCov { height: 36vh; } .ob6 .load .how { gap: 5px; } }
+.ob6 .lPan { display: grid; gap: 14px; animation: obPop .35s .1s steps(5) both; }
+.ob6 .lPan section { background: var(--pan); box-shadow: 0 4px 0 var(--out), 0 0 0 2px var(--line); padding: 12px 16px 14px; display: grid; gap: 10px; }
+.ob6 .lPan h3 { margin: 0; font: 12px var(--title); color: var(--acc2); }
+.ob6 .lRow { display: grid; gap: 4px; }
+.ob6 .lRow input { width: 100%; }
+
+/* le menu d'une map (clic droit) */
+.ob6 .ctxM { position: absolute; z-index: 60; min-width: 230px; max-width: 340px; display: grid; padding: 6px; background: rgb(var(--d8)); box-shadow: 0 4px 0 var(--out), 0 0 0 2px var(--line2); animation: obPop .15s steps(3) both; }
+.ob6 .ctxH { padding: 6px 10px 8px; font: 10px/1.4 var(--title); color: var(--acc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-bottom: 2px solid var(--line); margin-bottom: 4px; }
+.ob6 .ctxS { padding: 8px 10px 4px; font: 9px var(--title); color: var(--acc2); }
+.ob6 .ctxI { text-align: left; padding: 7px 10px; font: 17px var(--text); color: #fff; background: none; border: 0; cursor: pointer; }
+.ob6 .ctxI:hover, .ob6 .ctxI:focus-visible { background: var(--btnh); outline: none; }
+.ob6 .ctxI.warn { color: #ff9a8a; }
+.ob6 .ctxM .collNew { margin: 4px 6px; }
+.ob6 .rhyMore { display: block; margin: 14px auto; }
+
+/* ---------- la lumière des menus (fond.js) et les finitions du choix des maps ---------- */
+.ob6 .lueur { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; image-rendering: pixelated; }
+.ob6.gl[data-ecran=sel] .dim, .ob6.gl[data-ecran=res] .dim, .ob6.gl[data-ecran=load] .dim { background: none; }  /* le shader assombrit lui-même */
+.ob6 * { scrollbar-color: var(--line2) transparent; }
+.ob6 .mCols, .ob6 .ddL { scrollbar-width: thin; }
+.ob6 .ft { padding: 0 10px; gap: 12px; }
+.ob6 .ft .btn { padding: 0 15px; gap: 9px; flex: none; }
+.ob6 .wCollB { padding: 0 14px; }
+/* trier, grouper, collection sur une ligne ; les étoiles : un seul curseur à deux poignées, coloré comme les difficultés */
+.ob6 .filt .fRow { flex-wrap: nowrap; }
+.ob6 .filt .fRow label { flex: 1; min-width: 0; }
+.ob6 .filt .ddW { flex: 1; min-width: 0; }
+.ob6 .filt .ddF { width: 100%; min-width: 0; }
+.ob6 .filt .ddF span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .filt .fStar { display: grid; grid-template-columns: auto 1fr max-content max-content; }
+.ob6 .fStar input[type=range] { grid-column: 2; grid-row: 1; width: 100%; margin: 0; pointer-events: none; }
+.ob6 .fStar input[type=range]::-webkit-slider-thumb { pointer-events: auto; position: relative; z-index: 1; }
+.ob6 .filt .fStar input.sMin[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--line2) calc(var(--a) * 100%), transparent 0 calc(var(--b) * 100%), var(--line2) 0), linear-gradient(90deg, #3d3063, #6b5aa6, #9f8fdb, #cfc4f4, #f4f0ff); }
+.ob6 .filt .fStar input.sMax[type=range]::-webkit-slider-runnable-track { background: transparent; }
+.ob6 .fStar .sRng { min-width: 92px; }
+/* la fiche : des barres en segments, du lilas au menthe */
+.ob6 .wBars i b { background: repeating-linear-gradient(90deg, transparent 0 6px, var(--field) 6px 8px), linear-gradient(90deg, #6b5aa6, #b79cf0 45%, #8fdcc6); background-size: auto, 100% 100%; }
+/* tes scores : leur propre panneau, lisible sur tous les fonds */
+.ob6 .lb { background: rgba(var(--d8), .62); box-shadow: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line); margin: 3px 3px 3px 3px; padding: 14px 10px 8px; }
+.ob6 .left .wedge { flex: none; position: relative; }
+/* les cartes : elles s'avancent sous la souris */
+.ob6 .set, .ob6 .diff { transition: transform .14s steps(4); }
+.ob6 .set:hover, .ob6 .diff:hover { transform: translateX(-8px); }
+.ob6 .set .cov, .ob6 .diff .cov { transition: filter .2s steps(4); }
+.ob6 .set:not(.on):not(:hover) .cov { filter: saturate(.7) brightness(.82); }
+/* les résultats : les chiffres sur un panneau, les jugements sur une seule ligne */
+.ob6 .res .rInfo { background: rgba(var(--d8), .8); box-shadow: 0 -3px 0 0 var(--line2), 0 3px 0 0 var(--line2), -3px 0 0 0 var(--line2), 3px 0 0 0 var(--line2); padding: 20px 22px; max-width: none; }
+.ob6 .res .rGrid + .rGrid { margin-top: 10px; gap: 8px; }
+.ob6 .res .rGrid + .rGrid div { padding: 8px 10px; min-width: 0; }
+.ob6 .res .rPan { --fill: rgba(var(--d8), .8); }
+.ob6.imp-on .scr.sel { opacity: 0; }  /* l'import a le fond de la map derrière lui, pas la liste */
+/* une fenêtre basse : les résultats tiennent sans défiler */
+@media (max-height: 800px) { .ob6 .scr.res { padding: 10px 40px 70px; gap: 12px; } .ob6 .res .rInfo { padding: 12px 18px; } .ob6 .res .rScore { font-size: 46px; margin: 6px 0 0; } .ob6 .res .rGrid { margin-top: 6px; } .ob6 .res .rGrid div { padding: 5px 10px; } .ob6 .res .rGrid b { font-size: 20px; } .ob6 .res .rRing { width: min(40vh, 30vw); } .ob6 .res .rPan { padding: 8px 14px; gap: 4px; } .ob6 .res .rPan canvas { height: 90px; } }
+
+/* la fiche : le mode choisi, les sortes de notes, les moments chargés */
+.ob6 .wMode { position: absolute; left: 16px; top: 14px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 5px 10px; font: 11px var(--title); color: var(--shell); background: rgba(20, 16, 28, .82); box-shadow: 0 3px 0 var(--out); }
+.ob6 .wMode svg { width: 16px; height: 16px; color: var(--acc2); }
+.ob6 .wCov.neuf { animation: covNeuf .32s steps(8); }
+@keyframes covNeuf { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .ob6 .wCov.neuf { animation: none; } }
+.ob6 .wStats { gap: 8px 18px; }
+.ob6 .wK { gap: 6px !important; } .ob6 .wK i { width: 9px; height: 9px; box-shadow: 0 2px 0 var(--out); } .ob6 .wK b { color: var(--shell); font-weight: 600; }
+.ob6 .wDens { position: relative; margin-top: 12px; padding: 5px 0 0; background: var(--field); box-shadow: inset 0 0 0 2px var(--line); }
+.ob6 .wDens canvas { display: block; width: 100%; height: 34px; image-rendering: pixelated; }
+.ob6 .wDens i { position: absolute; top: 2px; bottom: 2px; width: 3px; background: var(--shell); }
+.ob6 .wDens i[hidden] { display: none; }
+.ob6 .how { padding: 4px 8px 6px; display: flex; flex-direction: column; gap: 9px; }
+.ob6 .how h4 { margin: 0 0 4px; font: 10px var(--title); color: var(--acc2); }
+.ob6 .howL { display: grid; grid-template-columns: 9px 1fr; gap: 11px; font-size: 16px; line-height: 1.3; color: var(--lilac); }
+.ob6 .howL i { width: 9px; height: 9px; margin-top: 6px; box-shadow: 0 2px 0 var(--out); }
+/* les mods du mode : leur effet écrit dessous */
+.ob6 .modsP .mod .mWhy { font-size: 16px; line-height: 1.2; margin-top: 3px; color: var(--lilac); }
+.ob6 .mCol.large { grid-column: span 2; } .ob6 .mCol.large .mList { display: block; columns: 2; column-gap: 8px; } .ob6 .mCol.large .mod { width: calc(100% - 6px); break-inside: avoid; margin-bottom: 6px; }
+@media (max-width: 1600px) { .ob6 .modsP:not(.court) .mod { grid-template-columns: 32px minmax(0, 1fr); gap: 7px; padding: 5px; } .ob6 .modsP:not(.court) .mod b { font-size: 14px; } .ob6 .modsP:not(.court) .mod .mMul { margin-left: 5px; font-size: 13px; } }
+.ob6 .modsP.court .mod { grid-template-columns: 40px 1fr; padding: 7px 10px; }
+/* le multiplicateur à côté du nom : la colonne la plus longue tient à l'écran */
+.ob6 .modsP .mod b, .ob6 .modsP .mod .mMul { display: inline; } .ob6 .modsP .mod .mMul { margin-left: 8px; }
+/* les résultats propres au mode */
+.ob6 .res .rPan > canvas { flex: 1; height: 0; min-height: 84px; }
+.ob6 .rDuo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; flex: 1; min-height: 172px; }
+.ob6 .rSortes { display: flex; flex-direction: column; justify-content: center; gap: 7px; min-width: 0; }
+.ob6 .rS { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(48px, 1fr) max-content; gap: 10px; align-items: center; font-size: 15px; }
+.ob6 .rS span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--shell); }
+.ob6 .rS i { position: relative; height: 10px; background: var(--field); box-shadow: inset 0 0 0 2px var(--line); }
+.ob6 .rS i b, .ob6 .rS i u { position: absolute; left: 0; top: 0; bottom: 0; background: var(--k); }
+.ob6 .rS i u { opacity: .4; }
+.ob6 .rS em { min-width: 62px; text-align: right; }
+.ob6 .rPlaces { position: relative; }
+.ob6 .rP { position: absolute; padding: 0 5px; display: flex; flex-flow: row wrap; gap: 0 8px; align-content: center; align-items: center; justify-content: center; overflow: hidden; background: color-mix(in srgb, #8fdcc6 calc(var(--q) * 78%), #4a2c4c); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .28); color: #fff; }
+.ob6 .rP.vide { background: var(--field); color: var(--muted); }
+.ob6 .res .rPan .rP small { font-size: 13px; line-height: 1.1; color: inherit; text-align: center; }
+.ob6 .rP b { font-size: 14px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.ob6 .rP { text-shadow: 0 1px 0 rgba(0, 0, 0, .55); }
+@media (max-height: 800px) { .ob6 .rDuo { min-height: 136px; gap: 14px; } .ob6 .rS { grid-template-columns: minmax(0, 3fr) minmax(40px, 1fr) max-content; gap: 8px; } .ob6 .rS em { min-width: 40px; } .ob6 .rSortes { gap: 3px; } .ob6 .rS { font-size: 14px; } .ob6 .howL { font-size: 15px; } }
+/* la fiche plus courte : les collections à droite du titre, les barres sur deux colonnes quand la fenêtre est basse, pour laisser de la place aux scores */
+.ob6 .wBody .wColl { position: absolute; right: 18px; top: 122px; margin: 0; } .ob6 .wBody .collPop { left: auto; right: 0; }
+.ob6 .wBody .wDiff { padding-right: 130px; }
+@media (max-height: 800px) { .ob6 .modsP { padding-top: 12px; padding-bottom: 14px; } .ob6 .modsP p { margin-bottom: 8px; } .ob6 .modsP.court .mod { padding: 3px 10px; } .ob6 .modsP .mod .mWhy { font-size: 15px; line-height: 1.12; } }
+@media (max-width: 1350px) { .ob6 .ft kbd { display: none; } .ob6 .ft .btn { padding-left: 13px; padding-right: 13px; } }
+
+/* ===== l'interface du choix des maps : barres, filtres, fiche, liste ===== */
+/* les polices d'Orbe, quel que soit le thème de NeoDex (un thème à la police étroite cassait les titres) ; le mode lecture facile garde la sienne */
+html:not(.a11yRead) .ob6 { --title: 'Press Start 2P', monospace; --text: 'Pixelify Clair', 'Pixelify Sans', Consolas, monospace; }
+/* la barre du haut : le mode choisi porte son nom ; son bord se défait en pixels sur le décor */
+.ob6 .tb { background: rgba(var(--d8), .94); border-bottom: 0; }
+.ob6 .tb::after, .ob6 .ft::before, .ob6 .filt::after { content: ''; position: absolute; left: 0; right: 0; height: 24px; pointer-events: none; background: rgba(var(--d8), .94); -webkit-mask: var(--trV) repeat-x; mask: var(--trV) repeat-x; }
+.ob6 .tb::after, .ob6 .filt::after { top: 100%; transform: scaleY(-1); }
+.ob6 .ft::before { bottom: 100%; }
+.ob6 .modes, .ob6 .me, .ob6 .clk { border-left: 0; }
+.ob6 .modes { margin-left: 14px; gap: 2px; }
+.ob6 .modeB { display: flex; align-items: center; justify-content: center; width: auto; min-width: 42px; padding: 0 10px; }
+.ob6 .modeB > b { display: none; font: 11px var(--title); margin-left: 10px; }
+.ob6 .modeB.on { background: linear-gradient(180deg, rgba(143, 220, 198, .04), rgba(143, 220, 198, .2)); box-shadow: inset 0 -3px 0 #8fdcc6; padding: 0 16px; }
+.ob6 .modeB.on > b { display: block; }
+.ob6 .modeB.on svg { color: #8fdcc6; }
+.ob6 .tbB:first-child .tip { left: 6px; transform: none; }
+.ob6 .np { position: relative; }
+.ob6 .np::after { content: ''; position: absolute; left: 38px; right: 14px; bottom: 9px; height: 2px; background: linear-gradient(90deg, #8fdcc6 calc(var(--pv, 0) * 100%), rgba(216, 205, 184, .18) 0); }
+.ob6 .av { width: 34px; height: 34px; }
+/* la barre du bas : des outils sans boîtes, et le gros orbe à droite pour jouer */
+.ob6 .ft { background: rgba(var(--d8), .98); border-top: 0; gap: 4px; }
+.ob6 .ft .btn:not(.main) { background: none; box-shadow: none; color: var(--lilac); }
+.ob6 .ft .btn:not(.main) svg { color: var(--acc2); }
+.ob6 .ft .btn:not(.main):hover { background: rgba(183, 156, 240, .14); box-shadow: inset 0 -3px 0 var(--acc2); color: #fff; filter: none; }
+.ob6 .ft .btn.main { margin-right: 10px; }
+.ob6 .ftMul { margin-right: 138px; }
+.ob6 .orbB { position: absolute; right: 14px; bottom: 2px; width: 132px; height: 132px; z-index: 12; display: grid; place-items: center; transition: transform .14s steps(4); }
+.ob6 .orbB canvas { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; pointer-events: none; image-rendering: pixelated; }
+.ob6 .orbB b { position: relative; font: 12px var(--title); color: #fff; text-shadow: 0 3px 0 var(--out), 3px 0 0 var(--out), -3px 0 0 var(--out), 0 -3px 0 var(--out); }
+.ob6 .orbB:hover { transform: scale(1.08); } .ob6 .orbB:active { transform: scale(.96); }
+.ob6.mods-on .orbB { display: none; }
+/* les filtres */
+.ob6 .filt { background: rgb(var(--d8)); border: 0; padding: 14px 24px 8px 22px; }
+.ob6 .filt::after { background: rgb(var(--d8)); }
+.ob6 .cBar i { width: 5px; left: 7px; opacity: .55; box-shadow: none; } .ob6 .cBar:hover i, .ob6 .cBar.on i { opacity: 1; }
+.ob6 .filt .srch { height: 46px; background: rgba(5, 4, 9, .6); box-shadow: inset 0 -3px 0 var(--line2); }
+.ob6 .filt .srch:focus-within { box-shadow: inset 0 -3px 0 #8fdcc6; }
+.ob6 .filt .srch svg { color: var(--acc2); }
+.ob6 .filt .fCount { font-size: 15px; color: var(--muted); white-space: nowrap; }
+.ob6 .filt .ddF { background: rgba(183, 156, 240, .1); box-shadow: none; height: 32px; }
+.ob6 .filt .ddF:hover, .ob6 .filt .ddW.open .ddF { background: rgba(183, 156, 240, .22); box-shadow: inset 0 -3px 0 var(--acc2); }
+.ob6 .filt .fStar { grid-template-columns: auto 1fr max-content; }
+/* la fiche : l'image en grand, le titre posé dessus, les moments chargés font l'horizon */
+.ob6 .wedge { box-shadow: 0 6px 0 rgba(0, 0, 0, .35); background: rgba(var(--d12), .93); }
+.ob6 .wCov { height: clamp(176px, 27vh, 300px); }
+.ob6 .wCov::after { background: rgb(var(--d12)); inset: auto 0 0 0; height: 180px; -webkit-mask: var(--trG) repeat-x; mask: var(--trG) repeat-x; opacity: .93; }
+.ob6 .wBody { margin-top: -112px; }
+.ob6 .wTitle { font-size: 24px; line-height: 32px; height: 32px; text-shadow: 3px 3px 0 var(--out), 0 0 0 var(--out); }
+.ob6 .wTitle.long { font-size: 14px; }
+.ob6 .wArt { margin-top: 2px; height: 24px; line-height: 22px; text-shadow: 2px 2px 0 var(--out); }
+.ob6 .wDens { margin: 4px -20px 0; padding: 0; background: none; box-shadow: inset 0 -3px 0 var(--acc2d); }
+.ob6 .wDens { cursor: var(--cp, pointer); } .ob6 .wDens canvas { height: 56px; }
+.ob6 .wDens[data-t]::after { content: attr(data-t); position: absolute; left: var(--x); bottom: calc(100% + 4px); transform: translateX(-50%); padding: 4px 7px; font: 9px var(--title); color: #fff; background: rgb(var(--d8)); box-shadow: 0 0 0 2px var(--line2); pointer-events: none; z-index: 3; }
+.ob6 .wDens[data-t]::before { content: ''; position: absolute; left: var(--x); top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, .45); pointer-events: none; }
+.ob6 .wDens i { top: -6px; bottom: 0; box-shadow: 0 0 0 2px rgba(5, 4, 9, .55); }
+.ob6 .wDiff { margin-top: 14px; font-size: 19px; }
+.ob6 .wBars { display: flex; gap: 14px; margin-top: 14px; }
+.ob6 .wBars div { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; gap: 5px 6px; align-items: baseline; }
+.ob6 .wBars span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob6 .wBars em { font-size: 17px; }
+.ob6 .wBars i { grid-column: 1 / -1; height: 6px; box-shadow: none; background: rgba(183, 156, 240, .14); }
+.ob6 .wBars i b { background: repeating-linear-gradient(90deg, transparent 0 6px, var(--d) 6px 8px), linear-gradient(90deg, #6b5aa6, #b79cf0 45%, #8fdcc6); --d: #1a1524; }
+/* les scores : juste la place qu'il leur faut, le décor respire dessous */
+.ob6 .lb { flex: 0 1 auto; background: rgba(var(--d12), .82); box-shadow: 0 6px 0 rgba(0, 0, 0, .3); padding: 16px 12px 10px; }
+/* la liste : la pochette se découvre en pixels vers la droite */
+.ob6 .set, .ob6 .diff { box-shadow: 0 4px 0 rgba(0, 0, 0, .38); background: rgba(var(--d12), .9); }
+.ob6 .set .cov, .ob6 .diff .cov { left: 24%; -webkit-mask: linear-gradient(#000, #000) 270px 0 / 100% 100% no-repeat, var(--trH) 0 0 / 270px 12px repeat-y; mask: linear-gradient(#000, #000) 270px 0 / 100% 100% no-repeat, var(--trH) 0 0 / 270px 12px repeat-y; }
+.ob6 .set .cov::after, .ob6 .set.on .cov::after, .ob6 .diff .cov::after { background: none; }
+.ob6 .set:not(.on):not(:hover) .cov { filter: saturate(.8) brightness(.72); }
+.ob6 .diff .cov { opacity: .5; filter: brightness(.7); } .ob6 .diff:hover .cov { opacity: .75; } .ob6 .diff.on .cov { opacity: 1; filter: brightness(.85); }
+.ob6 .diff { border-left-width: 9px; }
+.ob6 .set:hover, .ob6 .diff:hover { box-shadow: 0 4px 0 rgba(0, 0, 0, .38), inset 0 -3px 0 var(--acc2); }
+.ob6 .set.on, .ob6 .diff.on { box-shadow: 0 0 0 3px #8fdcc6, 0 7px 0 rgba(0, 0, 0, .38); }
+.ob6 .set .in { padding: 7px 18px; } .ob6 .set small { margin-top: 0; }
+.ob6 .dots { align-items: flex-end; height: 24px; margin-top: 1px; gap: 3px; }
+.ob6 .dots i { width: 9px; box-shadow: none; }
+.ob6 .dots em { font-style: normal; font-size: 14px; line-height: 14px; color: var(--shell); margin-left: 8px; text-shadow: 2px 2px 0 var(--out); }
+.ob6 .pips { width: 120px; height: 9px; flex: none; background: linear-gradient(90deg, var(--k) calc(var(--n) * 10%), rgba(239, 228, 207, .16) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px); mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px); }
+@media (max-width: 1350px) { .ob6 .pips { width: 84px; } .ob6 .np { max-width: 18vw; } .ob6 .modeB { min-width: 38px; padding: 0 7px; } .ob6 .wBars { gap: 10px; } .ob6 .wBars span, .ob6 .wBars em { font-size: 14px; } }
+@media (max-height: 800px) { .ob6 .left { gap: 12px; padding-top: 14px; } .ob6 .wStats { margin-top: 6px; font-size: 16px; } .ob6 .wDiff { margin-top: 10px; } .ob6 .wBody { padding-bottom: 12px; } .ob6 .orbB { width: 112px; height: 112px; } .ob6 .ftMul { margin-right: 116px; } }
+/* l'aperçu vivant : la map se joue toute seule dans la fiche, sur l'extrait de musique */
+.ob6 .wCov { height: clamp(190px, 100vh - 640px, 270px); overflow: hidden; }
+.ob6 .wDemo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s steps(6); image-rendering: pixelated; }
+.ob6 .wDemo.on { opacity: 1; }
+.ob6 .wCov::after { height: 96px; background-size: 100% 100%; }
+.ob6 .wBody { margin-top: -52px; }
+.ob6 .wBody .wColl { top: 146px; }
+/* chaque mode a sa couleur, en haut et sur la fiche ; chaque outil du bas a la sienne */
+.ob6 .modeB:hover svg { color: var(--k); }
+.ob6 .modeB.on { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--k) 26%, transparent)); box-shadow: inset 0 -4px 0 var(--k); }
+.ob6 .modeB.on svg, .ob6 .wMode svg { color: var(--mc); }
+.ob6 .wMode { box-shadow: inset 4px 0 0 var(--mc), 0 3px 0 var(--out); padding-left: 14px; }
+.ob6 .ft .btn:not(.main) { position: relative; height: 60px; padding: 0 18px; }
+.ob6 .ft .btn:not(.main) svg { color: var(--k); width: 20px; height: 20px; }
+.ob6 .ft .btn:not(.main)::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 7px; height: 3px; background: var(--k); opacity: .55; transition: left .14s steps(4), right .14s steps(4), opacity .14s; }
+.ob6 .ft .btn:not(.main):hover { background: linear-gradient(0deg, color-mix(in srgb, var(--k) 24%, transparent), transparent); box-shadow: none; }
+.ob6 .ft .btn:not(.main):hover::after { left: 0; right: 0; opacity: 1; }
+/* le morceau choisi prend plus de place */
+.ob6 .set.on { height: 116px; } .ob6 .set.on .in { padding: 16px 20px; } .ob6 .set.on b { font-size: 17px; } .ob6 .set.on small { font-size: 17px; margin-top: 3px; } .ob6 .set.on .dots { margin-top: 6px; }
+@media (max-height: 800px) { .ob6 .wCov { height: 170px; } .ob6 .wDemo { image-rendering: auto; } .ob6 .wBody { margin-top: -48px; } }
+@media (max-width: 1350px) { .ob6 .ft .btn:not(.main) { padding: 0 13px; } .ob6 .ft .btn:not(.main)::after { left: 13px; right: 13px; } }
+/* fenêtre étroite : le bouton des collections monte sur la ligne de la difficulté, il cachait la fin des sortes de notes */
+@media (max-width: 1600px) { .ob6 .wBody .wColl { top: 116px; } }
+
+.ob6 .impCats { padding-top: 6px; flex-wrap: wrap; gap: 2px; }
+.ob6 .impCats > span { margin: 0 10px 0 4px; color: var(--muted); font: 10px var(--title); }
+.ob6 .impCats .tabB { padding: 9px 11px; }
+.ob6 .impSrc { padding: 2px 4px 10px; color: var(--muted); }
+
+/* le profil : la carte à gauche, les 100 meilleures performances à droite */
+.ob6 .me { text-align: left; } .ob6 .me:hover, .ob6[data-ecran=prof] .me { background: rgba(183, 156, 240, .14); box-shadow: inset 0 -3px 0 var(--acc2); }
+.ob6 .scr.prof { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 26px; padding: 28px 32px 88px; }
+.ob6 .pCarte, .ob6 .pListe { background: rgba(var(--d12), .93); box-shadow: 0 6px 0 rgba(0, 0, 0, .35); min-height: 0; }
+.ob6 .pCarte { padding: 22px; display: flex; flex-direction: column; gap: 18px; overflow: auto; scrollbar-width: none; }
+.ob6 .pTete { display: flex; gap: 18px; align-items: center; } .ob6 .pTete > div:last-child { min-width: 0; display: grid; gap: 9px; }
+.ob6 .pAv { width: 104px; height: 104px; flex: none; display: grid; place-items: center; font: 38px var(--title); color: #06201a; background: var(--gold) center / cover; box-shadow: 0 5px 0 var(--out); }
+.ob6 .pNom { font: 18px/1.3 var(--title); color: #fff; overflow-wrap: anywhere; text-shadow: 3px 3px 0 var(--out); }
+.ob6 .pMode { display: flex; gap: 8px; align-items: center; color: var(--mc); font-size: 18px; } .ob6 .pMode svg { width: 18px; height: 18px; }
+.ob6 .pRang { display: flex; gap: 8px; align-items: center; color: var(--k); font-size: 18px; } .ob6 .pRang canvas { width: 24px; height: 24px; image-rendering: pixelated; }
+.ob6 .pGros { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .ob6 .pGros div { display: grid; gap: 6px; align-content: start; }
+.ob6 .pGros b { font: 24px var(--title); word-spacing: -14px; color: #fff; } .ob6 .pGros div:first-child b { color: var(--acc); } .ob6 .pGros small, .ob6 .pCourbe small { font-size: 16px; color: var(--muted); }
+.ob6 .pPas { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 16px; color: var(--lilac); } .ob6 .pPas em { font-style: normal; color: var(--muted); }
+.ob6 .pPas i { grid-column: 1 / -1; height: 9px; background: rgba(183, 156, 240, .14); } .ob6 .pPas i b { display: block; height: 100%; background: repeating-linear-gradient(90deg, transparent 0 9px, #1a1524 9px 12px), linear-gradient(90deg, #6b5aa6, #b79cf0 45%, #8fdcc6); }
+.ob6 .pFaits { display: grid; gap: 8px; font-size: 18px; } .ob6 .pFaits div { display: flex; justify-content: space-between; } .ob6 .pFaits span { color: var(--muted); } .ob6 .pFaits b { font-weight: 600; color: var(--shell); }
+.ob6 .pNotes { display: flex; justify-content: space-between; } .ob6 .pNotes div { display: grid; justify-items: center; gap: 5px; font-size: 17px; }
+.ob6 .pCourbe { display: grid; gap: 8px; } .ob6 .pCourbe canvas { width: 100%; height: 86px; image-rendering: pixelated; }
+.ob6 .pListe { display: flex; flex-direction: column; } .ob6 .pTitre { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 22px 14px; font-size: 17px; color: var(--muted); } .ob6 .pTitre b { font: 15px var(--title); color: #fff; }
+.ob6 .pLignes { flex: 1; min-height: 0; overflow: auto; padding: 0 14px 12px; display: flex; flex-direction: column; gap: 5px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+.ob6 .pL { flex: none; display: grid; grid-template-columns: 34px 52px minmax(0, 1fr) 84px 150px; gap: 14px; align-items: center; text-align: left; padding: 7px 14px 9px 6px; min-height: 58px; content-visibility: auto; contain-intrinsic-height: 58px; background: linear-gradient(90deg, var(--acc2) var(--w), transparent 0) 0 100% / 100% 3px no-repeat, rgba(var(--d19), .8); }
+.ob6 .pJ { grid-template-columns: 34px minmax(0, 1fr) 84px 150px; padding-left: 14px; } .ob6 .pI { color: var(--mc); } .ob6 .pI svg { width: 26px; height: 26px; display: block; }
+.ob6 .pCarte .lbTabs { padding: 0; } .ob6 .pCarte .lbTabs button { all: unset; cursor: pointer; padding-bottom: 6px; } .ob6 .pCarte .lbTabs button:hover, .ob6 .pCarte .lbTabs button.on { color: #fff; } .ob6 .pCarte .lbTabs button.on { box-shadow: 0 6px 0 -3px var(--acc2); } .ob6 .pCarte .lbTabs button:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.ob6 button.pL:hover, .ob6 button.pL:focus-visible { background-color: rgba(74, 58, 114, .7); }
+.ob6 .pN { font-style: normal; text-align: right; color: var(--muted); font-size: 16px; }
+.ob6 .pLt b { display: block; font-size: 19px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ob6 .pLt small { display: flex; gap: 12px; font-size: 15px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.ob6 .pD { color: var(--acc); } .ob6 .pM { color: var(--acc2); } .ob6 .pA { font-size: 17px; color: var(--lilac); text-align: right; }
+.ob6 .pLv { text-align: right; } .ob6 .pLv b { display: block; font: 14px var(--title); color: #fff; margin-bottom: 5px; } .ob6 .pLv small { font-size: 14px; color: var(--muted); }
+@media (max-width: 1100px) { .ob6 .scr.prof { grid-template-columns: 290px minmax(0, 1fr); gap: 16px; padding: 18px 16px 84px; } .ob6 .pAv { width: 72px; height: 72px; } .ob6 .pL { grid-template-columns: 26px 52px minmax(0, 1fr) 116px; gap: 10px; } .ob6 .pA { display: none; } }
+
+/* les résultats : la map en bandeau, la note, les chiffres et tes scores sur la même ligne, le détail dessous */
+.ob6 .scr.res { padding-top: 22px; }
+.ob6 .res .rCov { width: min(1500px, 96%); height: clamp(96px, 17vh, 230px); flex: none; } .ob6 .res .rCov .lT { font-size: clamp(18px, 2vw, 32px); bottom: 16px; }
+.ob6 .res .rTop { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(230px, 300px); gap: 28px; width: min(1500px, 96%); align-items: stretch; }
+.ob6 .res .rStats { width: min(1500px, 96%); }
+.ob6 .res .rRing { width: min(33vh, 22vw); align-self: center; } .ob6 .res .rInfo { min-width: 0; }
+.ob6 .res .rScore { font: clamp(28px, 3vw, 48px) var(--title); margin: 16px 0 10px; }
+.ob6 .rCl { background: rgba(var(--d8), .8); box-shadow: 0 -3px 0 var(--line2), 0 3px 0 var(--line2), -3px 0 0 var(--line2), 3px 0 0 var(--line2); padding: 16px 14px; display: flex; flex-direction: column; gap: 5px; overflow: hidden; contain: size; }  /* sa longueur n'agrandit pas la ligne */
+.ob6 .rCl h3 { margin: 0 4px 8px; font: 11px var(--title); color: var(--acc2); }
+.ob6 .rCl1 { display: grid; grid-template-columns: 14px 52px minmax(0, 1fr); gap: 12px; align-items: center; padding: 4px 8px; background: rgba(255, 255, 255, .03); } .ob6 .rCl1.neuf { background: rgba(143, 220, 198, .16); box-shadow: inset 4px 0 0 var(--acc); }
+.ob6 .rCl1 i { font-style: normal; color: var(--muted); text-align: right; } .ob6 .rCl1 b { font-size: 18px; color: #fff; } .ob6 .rCl1 small { display: block; font-size: 14px; color: var(--muted); }
+@media (max-height: 800px) { .ob6 .scr.res { padding-top: 10px; } .ob6 .res .rCov { height: 92px; } .ob6 .res .rCov .lT { font-size: 18px; bottom: 10px; } .ob6 .res .rScore { font-size: 28px; margin: 8px 0 6px; } .ob6 .rCl { padding: 10px; } .ob6 .rCl1 { padding: 1px 8px; } .ob6 .rCl1:nth-child(n+6) { display: none; } }
+@media (max-width: 1000px) { .ob6 .res .rTop { grid-template-columns: auto minmax(0, 1fr); } .ob6 .rCl { display: none; } }

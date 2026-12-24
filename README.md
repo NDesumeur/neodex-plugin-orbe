@@ -1,135 +1,116 @@
 # Orbe
 
-Un jeu de rythme à la souris : des orbes numérotés apparaissent sur le terrain, et un cercle se resserre sur chacun. Vise l'orbe et clique au moment où le cercle le touche. Suis les glissières bouton enfoncé, fais tourner les toupies. Joue les 1200 morceaux du plugin Rythme, ou ta propre musique.
+Une musique, **15 façons de la jouer**. Vise des orbes, frappe un tambour, tiens tes voies sous les néons, vole, forge une épée ou combats un géant, toujours en rythme. Orbe est livré avec 100 vraies musiques sans paroles, et fabrique aussi des niveaux avec les tiennes.
 
 *English version: [README.en.md](README.en.md)*
 
-## Comment jouer
+## Les 15 modes
 
-- **Souris** : vise. **Clic** (gauche ou droit) ou **W / X** (aussi Z et C) : frappe.
-- **Orbes** : clique quand le cercle d'approche touche le bord de l'orbe. Touche-les dans l'ordre de leurs numéros : seul le prochain orbe compte, un clic trop tôt le fait trembler.
-- **Glissières** : touche leur orbe, puis garde le bouton enfoncé et suis la boule jusqu'au bout ; un anneau blanc au bout annonce un retour.
-- **Toupies** : garde le bouton enfoncé et fais tourner la souris autour du centre avant que l'anneau se referme.
-- **Espace** : jouer, ou passer une longue intro · **P** ou **Échap** : pause (Continuer, Recommencer, Quitter ; pour continuer, clique sur le rond là où était ton curseur) · **²** maintenu : recommencer tout de suite.
+Chaque mode a ses règles, son décor, ses mods, ses réglages et ses scores. Un bouton **Tutoriel** apprend les gestes de chacun, un par un, sur une map ralentie.
 
-## Plein écran et départ
+| Mode | Ce qu'on fait | Touches |
+| --- | --- | --- |
+| **Orbe** | Clique sur les cercles quand l'anneau les touche, suis les sliders, fais tourner les spinners | Souris, clic ou Z / X |
+| **Rain** | Appuie quand la note de ta colonne touche la ligne | D F J K (4 colonnes) |
+| **Thunder** | Frappe le centre du tambour pour les notes rouges, le rebord pour les bleues | F J au centre, D K au rebord |
+| **Rails** | Aiguille le train à gauche ou à droite ; dans les tunnels, tout est inversé | ← → ou D F J K, Espace dans les boucles |
+| **Aegis** | Tourne le bouclier vers les comètes, pare les anneaux | Souris ou ← →, Espace |
+| **Focus** | Sois dans le carré quand il arrive sur la grille | Souris |
+| **Orbit** | Appuie quand l'astre qui tourne passe sur la dalle qui brille | N'importe quelle touche |
+| **Dash** | Cours, et frappe en l'air ou au sol | J K en l'air, F D au sol |
+| **Gravity** | Saute d'une orbite à l'autre sur les étoiles, lance la lune sur les astéroïdes | ↑ ↓ et Espace |
+| **Anvil** | Forge une épée en trois actes | N'importe quelle touche, puis ← → |
+| **Kaleido** | Tourne le cristal pour que son ouverture soit face à la gemme | ← → |
+| **Echo** | Renvoie la balle d'un gong à l'autre | ← → |
+| **Glide** | Change d'altitude pour passer dans les anneaux | ↑ ↓, 1 à 4 ou la souris, Espace pour le turbo |
+| **Swing** | Attrape la fleur, balance-toi, lâche au bon moment | Une seule touche |
+| **Titan** | Choisis à chaque phrase : parer, frapper ou charger, puis joue-la en rythme | ← parer, → frapper, Espace charger |
 
-Choisis un niveau : une barre montre le chargement (la musique est lue, décodée et analysée en entier avant de jouer). Comme dans osu!, l'écran de départ montre le titre, le style, le thème, le tempo, la durée et le nombre de cercles, glissières et toupies, les étoiles dans la couleur de la difficulté, les réglages **CS, AR, OD, HP** en barres et **ton record** sur ce niveau ; au milieu, un orbe bat au rythme de la chanson, dont le **refrain** tourne en boucle (réglage « Écouter avant de jouer »). Espace ou clic passe en plein écran, puis un compte à rebours **3, 2, 1** lance la musique.
+## Choisir une map
 
-## La page
+- La **fiche**, à gauche, joue la map toute seule dans le décor du mode, avec ses étoiles, ses mesures, ses passages chargés et tes scores.
+- La **liste**, à droite, se trie, se groupe et se range en collections. Tape pour chercher ; les filtres d'osu!lazer marchent aussi (`stars>4 bpm<180 length<2:30`…).
+- **F1** ouvre les mods, **F2** choisit une map au hasard, **F3** ouvre les réglages, **F4** importe, **Entrée** joue.
 
-À gauche, le jeu, avec en dessous les **mods**, puis le **classement du niveau** (rang, note, score, précision, combo, mods, pp, date) et ton **profil** (ton rang, tes pp, ta précision, tes records), comme le panneau du joueur d'osu!.
+## Les mods
 
-À droite, la **liste des maps**, comme dans osu! : une seule longue liste qu'on fait défiler à la molette, les cartes rangées en arc autour du milieu. **Une carte par difficulté** : les chansons du jeu, tes musiques et tes maps osu! sont ensemble, rangées par étoiles sous des titres **1 ★, 2 ★ … 10 ★ et 10+ ★** (11 étoiles et plus). Chaque carte a une bande de la couleur de ses étoiles (bleu pour les faciles, puis vert, jaune, orange, rouge, violet), ses étoiles, ta **meilleure note**, son style (Streams, Sauts, Précision, Technique, Glissières ou Mixte), son tempo et sa durée. Les étoiles des 1200 chansons sont calculées d'avance : la liste et les filtres s'affichent tout de suite. Pas de barre de défilement : la molette et les flèches suffisent. Un clic choisit la difficulté ; un clic sur la carte déjà choisie lance la partie. Les filtres : l'origine (chansons du jeu, mes musiques, maps osu!), le style, la catégorie d'étoiles, le tempo, la durée, et l'ordre dans chaque catégorie (étoiles, titre, tempo, durée, meilleure note).
+Les mods communs d'osu! (plus facile, plus dur, plus vite, plus lent, caché, lampe, sans échec, auto…) et des mods propres à chaque mode : une orbe qui disparaît en plein vol, un monstre enragé, un bouclier étroit, un système paisible… Chacun change les points.
 
-**Au clavier**, comme dans osu! : **Haut** et **Bas** passent à la carte d'à côté (le niveau se charge quand tu t'arrêtes), **Gauche** et **Droite** à l'autre difficulté de la même chanson, **Entrée** joue, **F2** prend une chanson au hasard, **Page haut** et **Page bas** sautent à la catégorie d'étoiles d'avant ou d'après. Pour aller vite dans la liste : la molette défile trois fois plus vite, et un **clic droit maintenu** va directement à cet endroit de la liste (en haut le début, en bas la fin), comme dans osu!. Le filtre **Sans les chansons du jeu** cache les chansons d'Orbe et ne garde que tes musiques et tes maps osu!. Tes musiques sont rangées avec les autres dès leur import, avec des étoiles estimées (≈) jusqu'à leur première partie.
+## Scores, pp et profil
 
-Au-dessus de la liste : une **recherche** par titre, des **filtres** (style de la map, étoiles, tempo, durée), l'**ordre** (titre, tempo, durée, meilleure note) et **AU HASARD**, qui choisit une chanson parmi celles affichées. Le filtre des étoiles les calcule au besoin, petit à petit. Les **options** et l'**aide** s'ouvrent avec leurs boutons, sous la liste. Les filtres sont gardés d'une fois sur l'autre : si des maps sont cachées par eux, la liste le dit (« N maps cachées par tes filtres ») avec un bouton **TOUT AFFICHER** ; après un import, ils sont remis à zéro pour que la nouvelle map se voie.
+- Notes de **SS** à **D**, points standardisés comme dans osu!lazer, **pp** et étoiles calculés avec les formules d'osu! quand le mode en a.
+- Le **profil** montre tes pp, ta précision, tes notes et tes 100 meilleures performances, mode par mode ou tous ensemble. Le rang mondial demande un compte NeoDex et de montrer tes records.
+- Les **résultats** disent où tu perds en précision et ce qu'il faut travailler.
+- Chaque partie se revoit en **replay**, à vitesse normale ou ralentie. Un replay d'une map osu! s'exporte en `.osr`.
+- 216 succès.
 
-## Précision et points
+## Importer
 
-Comme dans osu! : chaque orbe touché au plus juste vaut **300** (rien ne s'affiche, juste un éclat), un peu à côté **100**, encore plus loin **50** ; un raté fait tomber un **X** rouge. Les fenêtres dépendent de l'**OD** du niveau : de ±62 / ±124 / ±193 ms pour les plus faciles à ±31 / ±62 / ±96 ms en Expert. Les points suivent la formule d'osu! : le combo d'avant, la difficulté du niveau et les mods les multiplient.
+- **NeoMusic** ou un **fichier audio** : Orbe écoute la musique et place les notes, à la difficulté de ton choix. Tout est calculé sur ton PC.
+- **Fichiers** `.osz` (osu!) et `.sspm` (Rhythia), et skins `.osk`.
+- **Catalogues** : chaque mode a le sien (liste en bas de cette page). Une map osu! se joue dans tous les modes.
 
-**Glissières** : dès que tu tiens la boule, un cercle de suivi grandit autour ; tu peux t'écarter un peu. Chaque tic (petit point) et chaque retour (la flèche qui bat avec la musique) tenus gardent le combo ; lâchés, il casse. Le bout se juge un peu avant la fin. Le tube se déroule de la tête vers le bout quand la glissière apparaît.
+## Le moteur
 
-**Toupies** : le compte-tours (RPM) s'affiche ; une fois le compte bon, chaque tour en plus rapporte **1000** points.
+Sous Windows, les parties peuvent tourner dans un moteur rapide, à part de NeoDex, pour jouer sans à-coups et avec le moins de retard possible. Sous Linux, elles se jouent dans NeoDex. Les réglages choisissent le son exclusif, la limite d'images et les effets.
 
-La précision se calcule comme dans osu!, et la note aussi : **SS** sans aucune faute, **S** avec plus de 90 % de 300 et aucun raté, puis **A**, **B**, **C** et **D**. Les orbes posés au même endroit s'empilent avec un petit décalage, pour qu'on les voie tous.
+## Tu viens d'un ancien jeu de rythme ?
 
-## Vie et mods
+Orbe remplace Rythme, NeoTha, Pulsar, Prisme, Sillage, Tambour, Cavale, Valse, Ricochet, Forge, Orbites et Aiguillage. NeoDex les retire tout seul en gardant leurs données. À sa première ouverture, Orbe reprend les musiques que tu y avais importées et les scores faits dessus. Les anciens morceaux de base n'existent plus : leurs scores ne suivent pas.
 
-Une **barre de vie** en haut à gauche baisse toute seule, remonte à chaque frappe et chute à chaque raté ; presque vide, elle clignote et les bords de l'écran battent en rouge. Vide, la partie est perdue (elle ne compte pas). Pendant une pause du morceau, un ✓ ou un ✗ dit si ta vie est bonne, et des flèches préviennent juste avant la reprise.
+## Autorisations
 
-Les **mods**, avec les réglages : **EZ** (orbes plus grands et plus lents), **NF** (on ne perd jamais), **HT** (morceau à 75 %), **HR** (orbes plus petits et plus rapides, terrain retourné), **DT** (morceau à 150 %), **HD** (pas de cercle d'approche, les orbes s'effacent) et **FL** (on ne voit qu'autour du curseur). Chacun change les points, comme dans osu!. HT et DT gardent la hauteur de la musique ; **NC** (Nightcore) et **DC** (Daycore) la changent, comme un disque accéléré ou ralenti.
+- **Enregistrer ses données** et **documents** : scores, réglages, musiques et maps importées
+- **NeoMusic** : lire ta bibliothèque pour en faire des niveaux
+- **Volet système** : lancer le moteur de jeu
+- **Internet** : télécharger les 100 musiques à leur première écoute, et les maps des catalogues que tu choisis
 
-D'autres mods : **SD** (un seul raté et c'est perdu), **PF** (tout ce qui n'est pas un 300 fait perdre), **RX** (il suffit de viser, sans cliquer), **AP** (le curseur bouge tout seul, tu cliques) et **AT** (le jeu joue tout seul pour te montrer ; rien n'est enregistré). RX et AP ne donnent pas de pp.
-
-## pp et statistiques
-
-Chaque partie finie rapporte des **pp** (points de performance), calculés avec le code d'osu! traduit tel quel (la version de juillet 2026) : la visée, la vitesse, la précision, la lecture et la Lampe (FL), selon les étoiles du niveau, son OD, son AR et tes mods, comme pour une partie d'osu! stable. Un raté ou un combo cassé en enlève (osu! estime aussi les glissières cassées d'après le combo). Ton **profil** additionne ta meilleure partie de chaque niveau (la 1re compte en entier, puis 95 %, 90 %…).
-
-Ton **rang** suit ton total de pp : Débutant, Bronze (50 pp), Argent (200), Or (500), Platine (1000), Diamant (2000), Maître (4000) et Légende (7000). Les **médailles** ont trois paliers, **bronze**, **argent** et **or** : Belles notes (A, S, SS), Full combo (1, 10, 50 niveaux), Étoiles (3, 5, 7★), Précision (95, 98, 99,5 %), Combo (500, 1000, 2000), Performance (50, 100, 200 pp en une partie), Caché, Dur, Accéléré et Lampe (finir un niveau de 2, 4, 6★ en HD, HR, DT ou FL), Voyageur (10, 50, 200 niveaux différents), Habitué (50, 200, 1000 parties) et Endurance (1, 5, 20 h de jeu) ; plus Premier pas. Et 34 autres : Perfection et Série de S (nombre de SS, de S), Combo étoilé, SS étoilé et Tireur d'élite (un full combo, un SS, 98 % sur un niveau difficile), Légende (8, 9, 10★), Métronome (UR sous 150, 100, 80), Facile, Ralenti, Mort subite et Sans faute (EZ, HT, SD, PF), Cocktail (plusieurs mods à la fois), Importateur (maps osu!), Ta musique, Polyvalent (les styles), Streamer, Sauteur, Technicien, Glisseur et Orfèvre (un style à 3, 5, 7★), Expert, Collectionneur (une chanson dans ses 4 difficultés), Discothèque, Persévérant, Tenace, Marathon, Score total, Cliqueur, Assidu, Semaine de feu (des jours de suite), Oiseau de nuit et Lève-tôt. Chaque nouveau palier s'annonce à la fin de la partie.
-
-L'onglet **STATS** commence par ta **carte de joueur** : une image de ton profil (rang, pp, précision, parties, meilleures performances, médailles) à **enregistrer** (dans Téléchargements) ou à **copier** pour la partager. Puis il montre ton rang avec la courbe de tes pp, tes médailles, ton profil, tes **meilleures performances** comme sur un profil osu! (les 15 premières, avec ce que chacune compte après pondération, les étoiles, les mods et la note), **dans le temps** (tes pp, ta précision et ton rang à la fin de chaque jour sur 30 jours, ce que tu as gagné cette semaine et ton meilleur progrès de la semaine), des courbes de ta précision et de ton UR au fil des parties, tes résultats **par style de map et par étoiles** (parties, précision et pp moyens), le **temps de jeu et l'activité** (un calendrier de tes parties sur 13 semaines, les jours joués, les clics, le meilleur combo, les mods préférés) et tes niveaux préférés.
-
-## Pendant la partie
-
-Toutes les maps s'affichent en large (400 × 240 au lieu de 320 × 240) : le terrain reste au milieu, et le compteur de touches, à droite, ne cache plus les orbes. En haut à droite : le score qui défile, la précision, un camembert qui montre où en est le morceau, et les mods. Si tu as déjà fini ce niveau, un petit chiffre **vert** ou **rouge** sous le score dit si tu es en avance ou en retard sur ton record au même moment. En bas : le combo qui rebondit, et au milieu la **barre d'erreur** (tôt à gauche, tard à droite ; la petite flèche est ta moyenne). À droite, les compteurs **K1 K2 M1 M2** s'allument quand tu appuies.
-
-## Thèmes du terrain
-
-Chaque morceau a son thème, le même à toutes ses difficultés : **Nuit**, **Océan**, **Braise**, **Forêt**, **Bonbon**, **Glace**, **Neige**, **Néon**, **Dunes** ou **Aurore**. Le thème change les couleurs des orbes et le fond tramé (anneaux, vagues, diagonales, damier, flocons, horizon quadrillé, dunes ou aurore) ; son nom s'affiche avant de jouer.
-
-## Écran de fin
-
-Comme dans osu! : le score et les nombres défilent, puis la note tombe avec un son. On y voit le score, le nombre de 300, 100, 50 et ratés, le combo, la précision, le **décalage moyen** et l'**UR** (ta régularité : plus il est bas, mieux c'est), puis la **vie** le long du morceau. Chaque niveau garde son **classement** : tes 10 meilleures parties, avec leurs mods, dans le panneau. Espace ou clic : rejouer.
-
-À côté, **tes décalages** : combien de frappes tombent tôt (à gauche) ou tard (à droite), dans les fenêtres du 300, du 100 et du 50. Et ta **visée** : chaque frappe en point dans un rond (le mouvement va vers la droite), ta moyenne en jaune, et une phrase qui dit si tu vises en général trop loin, pas assez loin, ou juste.
-
-Plus bas, la **courbe de précision** montre ta justesse le long du morceau : en vert quand tu es presque toujours Parfait, en jaune quand ça baisse, en rouge dans les passages difficiles. Chaque petit trait rouge en dessous est une note ratée, à sa place dans le morceau. **Clique sur la frise** : le détail du passage (le raté le plus proche et le combo cassé, ou la précision du passage).
-
-## Chansons et difficulté
-
-L'onglet **Chansons** reprend les 1200 morceaux de Rythme. Chaque niveau a ses réglages, affichés avant de jouer :
-
-- **CS** : la taille des orbes (plus il est haut, plus ils sont petits).
-- **AR** : le temps où on les voit venir (plus il est haut, plus le cercle d'approche est rapide). Comme dans les maps classées d'osu!, il suit les étoiles de la map : 7,5 à 3 étoiles, 8,5 à 4, 9 à 5, puis jusqu'à 10.
-- **OD** : la précision demandée.
-
-Chaque morceau a aussi un **style de map**, le même à toutes ses difficultés et affiché dans la liste :
-
-- **Sauts** : de grands écarts en triangles, carrés, étoiles, allers-retours, grandes courbes et écarts qui grandissent ; le motif change toutes les 4 notes. C'est le style le plus fréquent.
-- **Streams** : de longues suites d'orbes serrés, en courbes, sur les doubles-croches de la batterie.
-- **Précision** : des orbes plus petits, une précision plus sévère.
-- **Technique** : des doubles, des triples et des rythmes qui changent, avec des orbes empilés.
-- **Glissières** : beaucoup de glissières, plus longues, plus courbées et plus rapides.
-- **Mixte** : un autre style toutes les 8 mesures.
-
-Facile reste sur des rythmes simples. Les doubles et triples arrivent en Normal, les streams en Difficile. Chaque style a sa longueur de stream maximale (3 orbes en Sauts, 5 en Précision, Glissières et Mixte, 7 en Technique, jusqu'à 33 en Streams) : au-delà, le passage continue en sauts au demi-temps. Les longs streams restent donc dans les maps Streams. Les étoiles (1 à 10) se calculent sur la map elle-même : la visée (les écarts, rapportés à la taille des orbes et au temps) et la vitesse (les clics par seconde).
-
-## Des maps variées
-
-Le placement des orbes s'inspire des maps d'osu! : pour chaque type de passage (stream, rafale, saut, passage libre), le jeu choisit entre plusieurs formes (courbes, S, spirales, zigzags, carrés, triangles, étoiles, pentagones, allers-retours…). Les orbes suivent le mouvement au lieu de rebondir sur les bords, et ne se posent pas sur une glissière encore visible. Les glissières prennent huit formes (droite, courbe, arc, S, crochet, vague, zigzag, boucle) et vont plus vite dans le refrain. Un passage qui revient dans la musique revient souvent avec la même forme, en miroir.
-
-Comme un mapper, le jeu **repère les refrains** : quand 4 mesures du refrain reviennent, elles reprennent exactement les formes de la première fois (ou leur miroir). Les **triolets** gardent leur vraie place au lieu d'être recollés sur la grille. Les niveaux durs ont des **glissières rythmiques** (très courtes, avec un retour, sur trois notes rapides) et souvent un saut juste après une glissière. Dans les **passages calmes**, la map laisse une vraie pause ou met une toupie.
-
-La musique guide la map : des streams sur les roulements, des glissières sur les notes tenues, la cymbale sur les accents, de nouveaux combos plus souvent dans le refrain.
-
-Les étoiles sont calculées avec le code d'osu! traduit tel quel (la version de juillet 2026) : la visée (sauts, agilité et flow, avec le trajet des glissières), la vitesse (avec la complexité du rythme), la lecture (l'AR, les notes à l'écran en même temps, HD) et la Lampe avec FL. Sur des maps classées, elles tombent à 0,01 étoile près de celles du site d'osu!. Les maps osu! déjà importées sont recalculées une fois à l'ouverture.
-
-## Mes musiques
-
-Dans l'onglet **IMPORTER**, crée un niveau à partir d'un **fichier audio** importé ou d'une musique de ta bibliothèque **NeoMusic** : le jeu trouve son tempo et ses temps forts et place les orbes dessus (il suit aussi un tempo qui change, et sépare les basses, la caisse claire et les aigus), à la **difficulté** choisie (1 à 10 étoiles). Les orbes sont placés de la même façon sur tous tes PC.
-
-**Maps osu!** : colle le **lien d'une map** (osu.ppy.sh/beatmapsets/…) et **TÉLÉCHARGER** : le fichier vient d'un miroir public (catboy.best, sinon osu.direct), sans compte osu! (NeoDex 3.3.6 ou plus). Ou télécharge-la sur le site d'osu! (**CATALOGUE OSU!** l'ouvre dans un onglet ; il faut un compte osu!), puis **IMPORTER UNE MAP OSU!** ou dépose le fichier **.osz** sur le jeu. Orbe reconnaît le **style** de chaque difficulté d'après ses motifs (suites de notes serrées, sauts, glissières, rythmes variés, petits cercles), lit les **couleurs de combo** de la map et toutes les sortes de glissières (même celles d'osu! lazer), et empile les notes posées au même endroit comme osu!. Chaque difficulté (mode standard) garde ses propres orbes, glissières, toupies, sons de frappe, son fond et ses réglages CS, AR, OD et HP ; ses étoiles et ses pp sont calculés comme dans osu!. La musique, les difficultés et le fond sont gardés dans les données du jeu (15 Mo au plus pour la musique) et suivent la synchronisation.
-
-## Replays, analyse et entraînement
-
-Chaque partie finie garde son **replay** (les 50 dernières parties, sur ce PC). Sous le jeu, l'**analyse** montre la **carte des erreurs** : chaque note à sa place dans le morceau, en haut si tu as frappé en retard, en bas en avance, et un trait rouge pour chaque raté. Les boutons **REVOIR LE REPLAY** et **AU RALENTI ×0,5** rejouent la partie (le curseur et les frappes, sans tes clics) ; **EXPORTER EN .OSR** fabrique un fichier de replay qu'osu! sait ouvrir (pour les maps osu!). Les boutons des passages ratés lancent une **boucle** sur ce passage : il démarre à 75 % de la vitesse, et chaque réussite à 95 % ou plus l'accélère de 5 %, jusqu'à 150 %. Une boucle n'est pas enregistrée.
-
-L'onglet **ENTRAÎNEMENT** propose des **exercices** fabriqués par le jeu : sauts, flow (des sauts en courbe), streams (de 16 à 32 notes) et lecture (AR de plus en plus haut), au tempo et à la durée choisis.
-
-L'onglet **STATS** montre aussi tes **paliers de pp** (et le prochain à atteindre), tes derniers **replays**, et tes **amis** : copie ton code, colle celui d'un ami, et ses meilleurs scores apparaissent dans le classement de chaque niveau (rien ne passe par un serveur : le code contient les scores).
-
-Le **navigateur de maps**, sous l’import, cherche des maps osu! sur osu.direct (classées, aimées ou toutes), avec des filtres d’étoiles, de durée et de BPM : choisis-en une, elle se télécharge et s’importe toute seule.
-
-## Réglages
-
-- **Volumes** séparés : la **musique**, les **frappes** (hitsounds, glissières, toupies) et le **menu** (changer de chanson ou de difficulté, la note de fin, les médailles).
-- **Hitsounds** : les sons de frappe d'osu!, en quatre jeux (Normal, Soft, Drum et **8-bit**, aux sons de vieille console), avec le sifflet sur les glissières, la cymbale sur les accents et le clap sur les temps 2 et 4 ; plus le tic des glissières et les sons des toupies. Ou bien **Son des clics** : un son unique à chaque note touchée, au choix parmi 10 (Doux, Clap, Bois, Grosse caisse, Cristal, Pop, Charleston, Caisse claire, Pluck, Tok) ou aucun. **Selon la map** : chaque note d'une map osu! joue le jeu de sons écrit dans la map (Normal, Soft ou Drum). Perdre un combo de 10 ou plus joue un son « combo cassé ».
-- **Skin osu!** : **IMPORTER UN SKIN OSU!** (ou dépose un fichier **.osk** sur le jeu) : ses cercles, son cercle d'approche, ses chiffres, ses glissières, son curseur, ses couleurs de combo et ses sons de frappe remplacent ceux d'Orbe, dessinés nets (le reste du jeu reste en pixels). Les glissières sont tracées comme dans osu! : un bord opaque et un fond un peu transparent, plus sombre au bord et plus clair au milieu ; les couleurs de combo de la map passent avant celles du skin. Si le skin a un compteur de touches (**inputoverlay**), son cadre et ses touches remplacent celui d'Orbe. Il apparaît dans les menus Skin et Hitsounds ; **RETIRER LE SKIN** l'enlève. Un seul skin à la fois.
-- **Storyboard** : les images animées et la vidéo de fond d'une map osu!, quand elle en a (les sprites et leurs fondus, mouvements, tailles et rotations ; une vidéo mp4 ou webm de 40 Mo au plus).
-- **Fond assombri** (0 à 100 %, jusqu'au noir) : le fond s'assombrit pendant la partie pour mieux voir les orbes (moins pendant les pauses du morceau). **Flou du fond** (0 à 8) : floute l'image de fond, comme dans osu!.
-- **Curseur** : sa taille (1× à 3×), sa traînée (celle du skin, longue ou aucune) et le **pointage** : souris (capturée) ou **tablette** (le curseur va là où pointe le stylet).
-- **Sensibilité** (0,3× à 3×) : la vitesse du curseur en partie. Pendant la partie la souris est capturée et suit son déplacement brut, sans l'accélération de Windows ; Échap la libère et met en pause.
-- **Décalage** (−300 à +300 ms) : il se règle tout seul après chaque partie ; tu peux aussi le changer à la main.
-
-## Données et synchronisation
-
-Tes scores et notes par niveau et tes réglages sont enregistrés par NeoDex, sauvegardés et synchronisés entre tes PC si la synchro est activée.
+Tes scores et tes réglages suivent entre tes PC si la synchro est activée ; les musiques et les maps restent sur chaque PC.
 
 ## Installer
 
-Dans NeoDex : **NeoStore → À découvrir → Orbe → Installer**.
+Dans NeoDex : **NeoStore → Orbe → Installer**. Pour créer ta propre appli : le [SDK NeoDex](https://github.com/NDesumeur/neodex-sdk).
 
-Développer un plugin : voir le [SDK NeoDex](https://github.com/NDesumeur/neodex-sdk).
+## Musiques
+
+Raccourcies, mises au même volume et réencodées ; aucune parole.
+
+- [Kevin MacLeod](https://incompetech.com), [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : Volatile Reaction, Black Vortex, Aggressor, Industrial Revolution, Hall of the Mountain King, Brandenburg Concerto No. 4, George Street Shuffle, Rollin at 5, Lobby Time, Hard Boiled, Faster Does It, Funkorama, Funky Chunk, C-Funk, Fork and Spoon, Exhilarate, Summon the Rawk, Ready Aim Fire, Guts and Bourbon, Eighties Action, Metalmania, Burn The World Waltz, Surf Shimmy, Surf Inspector, Malt Shop Bop, Boogie Party, Whiskey on the Mississippi, Nile's Blues, No Frills Salsa, Arroz Con Pollo, Tango de Manzana, Notanico Merengue, Casa Bossa Nova, Beachfront Celebration, Del Rio Bravo, Mandeville, Blue Ska, Upbeat Forever, Lachaim, Big Mojo, Vadodora Chill Mix, Ishikari Lore, Kumasi Groove, Tafi Maradi, Paradise Found, Galway, Lord of the Land, The Britons, Minstrel Guild, Hillbilly Swing, Maple Leaf Rag, Lively Lumpsucker, Meanwhile in Bavaria, Four Beers' Polka, Disco con Tutti, Disco Medusae, Mega Hyper Ultrastorm, Raving Energy, Voltaic, Werq, Blown Away, Neon Laser Horizon, Miami Nights, Waltz of the Carnies, Grim Idol, The Cannery, Jingle Bells, Deck the Halls B, Carefree, Life of Riley.
+- [Komiku](https://loyaltyfreakmusic.com), CC0 : Metal Circuit, Country Circuit, Flamenco Circuit.
+- [Loyalty Freak Music](https://loyaltyfreakmusic.com), CC0 : Maxi Metal, Ultra Metal, Giga Metal, Ghost Surf Rock, Roller Fever, I'm On Fire, Can't Stop My Feet !, Sweat Time !, High Technologic Beat Explosion, Sunglasses, Friend to friend, Summer Pride, Sweet You.
+- [Of Far Different Nature](https://opengameart.org), [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : Deep Care, Pure, Blue, Evolution, Rush, Crypt.
+- [congusbongus](https://opengameart.org), CC0 : Midnight drive.
+- [Fupi](https://opengameart.org), CC0 : Slampe, Space Bass.
+- [isaiah658](https://opengameart.org), CC0 : Final Hour.
+- [HoliznaCC0](https://freemusicarchive.org), CC0 : Abducted, Strange Brew, Everything You Ever Dreamed, Mundane.
+
+## Images des modes
+
+Recadrées, retournées ou recolorées par `tools/images.py`.
+
+- Titan (gardien de glace, minotaure, démon de feu) et Dash (la coureuse) : [chierit](https://chierit.itch.io), licence [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).
+- Chiffres et textes en partie : la police [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) de CodeMan38, licence SIL Open Font License 1.1.
+- Dash (œil volant, gobelin, champignon) : [LuizMelo](https://luizmelo.itch.io/monsters-creatures-fantasy), CC0.
+- Anvil (la salle du château) : [Gothicvania Church d'ansimuz](https://ansimuz.itch.io/gothicvania-church-pack), licence CC-BY.
+- Titan (démon ailé, décors), Dash (drone, chien, villes), Aegis, Gravity, Orbit, Kaleido et Swing (décors) : [ansimuz](https://ansimuz.itch.io), CC0.
+- Echo (la terrasse du temple) : [Pyromantic](https://opengameart.org/content/sunset-temple-tiles), CC0 ou CC-BY 3.0.
+- Anvil (fourneau, soufflet, enclume, outils) : ["[LPC] Blacksmith" de bluecarrot16](https://opengameart.org/content/lpc-blacksmith), licence OGA-BY 3.0, CC-BY 3.0 ou GPL 2.0.
+- Anvil (l'épée) : [Pixel Weapons 1 de Scaydi](https://opengameart.org/content/pixel-weapons-1), licence CC-BY 4.0, lame allongée et recolorée.
+- Swing (le ninja) : [Elementals Wind Hashashin de chierit](https://chierit.itch.io), licence CC-BY 4.0, un bras redessiné.
+- Effets (impacts, étincelles, éclats) : [Pixel VFX Pack de HoaKit](https://hoakit.itch.io/pixel-vfx-pack), CC0 ; lueurs de Focus : [Particle Pack de Kenney](https://opengameart.org/content/particle-pack-80-sprites), CC0.
+- Fonds du choix des maps : les décors ci-dessus, plus la forêt en hiver et les fonds marins d'[ansimuz](https://ansimuz.itch.io), et le [désert de Reemax](https://opengameart.org/content/rocky-desert-landscape-layered-looping), CC0.
+- Rain (la rue) : [Cyberpunk Street d'ansimuz (Luis Zuno)](https://opengameart.org/content/cyberpunk-street-environment), CC-BY 3.0 ; la voiture volante : [Warped City](https://opengameart.org/content/warped-city), ansimuz, CC0 ; les notes : [Bullet Collection 1, Master484](https://opengameart.org/content/bullet-collection-1-m484), CC0 ; le cadre (Rain et Thunder) : [Neon UI, knekko](https://opengameart.org/content/neon-ui), CC0 ; la pluie et la foudre : [Fading Pixels](https://opengameart.org/content/animated-lofi-pixel-art-background-320x180), CC0.
+- Thunder (les coups de tambour) : [taiko, Anuj_Shrestha1](https://freesound.org/people/Anuj_Shrestha1/sounds/486140/) pour le centre, et la bibliothèque [VCSL de Versilian Studios](https://github.com/sgossner/VCSL) pour le bord, CC0
+- Thunder (la montagne) : [Asian Mountain Forest BG, Crisisworks](https://opengameart.org/content/asian-mountain-forest-bg), CC-BY 4.0, réduite et recolorée ; les sphères : [Animated Pixel Elemental Spheres, zonked](https://opengameart.org/content/animated-pixel-elemental-spheres), CC0 ; les nuages : [FabinhoSC](https://opengameart.org/content/skyline-background), CC0.
+- Echo (les gongs) : deux miroirs de bronze, photos du Cleveland Museum of Art ([1995.351](https://clevelandart.org/art/1995.351), [1973.74](https://clevelandart.org/art/1973.74)), Open Access CC0.
+- Glide (océan, couchant, montagne, prairie) et l'accueil (la mer de nuit, la lune) : [CraftPix.net 2D Game Assets](https://craftpix.net), OGA-BY 3.0 ([1](https://opengameart.org/content/pixel-ocean-and-sky-background), [2](https://opengameart.org/content/sunset-clouds-over-the-sea-pixel-background), [3](https://opengameart.org/content/simple-nature-pixel-background-for-video-game), [4](https://opengameart.org/content/simple-natural-landscape-pixel-art-background), [5](https://opengameart.org/content/moon-and-sea-pixel-art-background)).
+- Glide (désert, montagne enneigée, parc de nuit, jungle) : [The Pixel Nook](https://the-pixel-nook.itch.io/parallax-backgrounds-demo), CC-BY 4.0 ; ville et nuages : [FabinhoSC](https://opengameart.org/content/skyline-background), CC0 ; campagne : [ansimuz](https://opengameart.org/content/country-side-platform-tiles), CC0.
+- Glide (le biplan) : [Red Biplane, Bert-o-Naught](https://opengameart.org/content/red-biplane), CC0.
+- Focus (les ciels) : Rawdanitsu, CC0 ([1](https://opengameart.org/content/space-backgrounds-3), [2](https://opengameart.org/content/another-space-backgrounds-0), [3](https://opengameart.org/content/space-backgrounds-6), [4](https://opengameart.org/content/space-backgrounds-7), [5](https://opengameart.org/content/starfields-and-couple-of-space-backgrounds)).
+
+## Catalogues de maps
+
+Chaque mode a son catalogue dans Importer. Les maps restent celles de leurs auteurs, téléchargées à la demande sur ces sites.
+
+- Orbe, Anvil, Gravity, Swing : osu! · Rain, Kaleido (4 touches) : osu!mania · Thunder, Rails, Echo, Titan : osu!taiko · Glide : osu!catch, via osu.direct et catboy.best.
+- Focus : Rhythia · Dash : Muse Dash (mdmc.moe) · Orbit : A Dance of Fire and Ice (tuforums.com) · Aegis : Beat Saber (beatsaver.com).

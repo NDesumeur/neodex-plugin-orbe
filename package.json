@@ -1,0 +1,13 @@
+{
+  "name": "neodex-plugin-orbe",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "pixi.js": "^8.24.0"
+  }
+}
