@@ -1,9 +1,9 @@
 {
   "pluginId": "neodex.orbe",
   "repo": "NDesumeur/neodex-plugin-orbe",
-  "version": "1.5.2",
-  "sha256": "21ed5fc3b37cd4aec1c561c2d348463964098ce1098a76c03c4693b5675674e9",
-  "approvedAt": "2026-12-01T01:53:04.712Z",
-  "neobase": ">=4.1.0",
-  "signature": "D+sbufBDcm30QLFx5vR5wxvEXV+LbhTpRGb1688+lyF+n2I2V3GZ+b7CFT5y6XSgo3/yxv/l6GpSY5XawLUlAg=="
+  "version": "2.0.0",
+  "sha256": "347a9149d8173f918872785b157bf93aba8305ac1ae6af26a3c5c64d5d044005",
+  "approvedAt": "2026-12-24T18:59:34.520Z",
+  "neobase": ">=4.6.0",
+  "signature": "sdLqsHqeASccvZmDTOP6HlL12gIB/lt6UBCzmAvd0uGXQWc19SHWtD5K4JaIyOPPnm+UQF4j9OJYiWg8p/J1Bg=="
 }
